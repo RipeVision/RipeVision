@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- RipeVision mark: banana crescent on the Orchard forest tile (ivory fruit, amber tip). -->
+  <defs>
+    <clipPath id="tile">
+      <rect width="64" height="64" rx="14"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="64" height="64" rx="14" fill="#244C3A"/>
+    <path d="M12 24 C20 56 40 56 48 24 C40 46 20 46 12 24 Z" fill="#F5F3EC"/>
+    <circle cx="47" cy="24" r="3" fill="#D6A64F"/>
+  </g>
+</svg>
