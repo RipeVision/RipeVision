@@ -253,5 +253,5 @@ export function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w
 }
 
 export const FONT_MONO = '"JetBrains Mono", ui-monospace, monospace'
-export const FONT_SANS = '"Public Sans", system-ui, sans-serif'
+export const FONT_SANS = 'Inter, system-ui, sans-serif'
 export const FONT_DISPLAY = 'Anton, Impact, sans-serif'

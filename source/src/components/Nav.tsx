@@ -2,12 +2,11 @@ import { useEffect, useState } from 'react'
 import { Logo } from '../sections/End'
 
 const LINKS = [
-  ['#how', 'How it works'],
   ['#problem', 'Problem'],
-  ['#survey', 'Survey'],
+  ['#fruits', 'Fruits'],
+  ['#survey', 'Research'],
   ['#interviews', 'Interviews'],
   ['#prototype', 'Prototype'],
-  ['#market', 'Market'],
   ['#faq', 'FAQ'],
 ] as const
 
@@ -27,7 +26,7 @@ export function Nav() {
         bar?.style.setProperty('--sp', String(max > 0 ? y / max : 0))
         let cur = ''
         for (const [href] of LINKS) {
-          const el = document.querySelector(href === '#how' ? '#top' : href)
+          const el = document.querySelector(href)
           if (el && el.getBoundingClientRect().top < innerHeight * 0.45) cur = href
         }
         setActive(cur)

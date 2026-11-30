@@ -15,7 +15,9 @@ npm run build   # production build → commit the updated index.html and assets/
 ```
 > Don't replace `index.html` by hand; it's generated from `source/index.template.html`.
 
-- `source/src/three/factory.ts` — hero: conveyor, crates, procedural bananas, scanner gantry, ethylene particles, data stream, dashboard
+- `source/src/three/scanner.ts` — hero: person holding the prototype, crate, live camera feed, capture flash, dive into the screen
+- `source/src/three/fruits.ts` — procedural banana, papaya, tomato and crate models
+- `source/src/three/fruitViewer.ts` + `source/src/sections/Fruits.tsx` — 3D "What we detect" carousel
 - `source/src/three/survey3d.ts` — 58 respondent cubes regrouping per question
 - `source/src/three/orb.ts` — audio-reactive interview orb
 - `source/src/data/survey-data.ts` — raw survey rows

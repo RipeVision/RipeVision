@@ -104,7 +104,7 @@ export function Why() {
         </div>
         <div className="mission" data-reveal>
           <span className="eyebrow">Our mission</span>
-          <p>Make fruit ripening <em>predictable</em> — so vendors make better decisions and avoidable losses never happen. One crate, one signal, earlier.</p>
+          <p>Make fruit ripening <em>predictable</em>, so vendors make better decisions and avoidable losses never happen. Today that means bananas, papayas and tomatoes. One crate, one signal, earlier.</p>
         </div>
       </div>
     </section>

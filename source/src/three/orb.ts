@@ -30,9 +30,9 @@ float snoise(vec3 v){
 /** A particle "voice orb" that breathes at rest and ripples with the playing interview. */
 export function createOrb(canvas: HTMLCanvasElement) {
   const mobile = isMobile()
-  const stage = new Stage(canvas, { bloom: { strength: 0.9, radius: 0.7, threshold: 0.1 }, fov: 40 })
+  const stage = new Stage(canvas, { bloom: { strength: 0.8, radius: 0.7, threshold: 0.1 }, fov: 40 })
   const { scene, camera } = stage
-  scene.background = new THREE.Color(0x070a08)
+  scene.background = new THREE.Color(0x101c15)
   camera.position.set(0, 0, 6.2)
 
   const N = mobile ? 9000 : 18000
@@ -79,7 +79,7 @@ export function createOrb(canvas: HTMLCanvasElement) {
     fragmentShader: `varying float vGlow; varying float vMix; uniform float uBass;
       void main(){
         float d = length(gl_PointCoord-0.5); float a = smoothstep(0.5,0.0,d);
-        vec3 mint = vec3(0.49,0.95,0.77); vec3 gold = vec3(0.95,0.76,0.19);
+        vec3 mint = vec3(0.49,0.86,0.62); vec3 gold = vec3(0.95,0.74,0.25);
         vec3 c = mix(mint, gold, vMix);
         gl_FragColor = vec4(c*a*vGlow*(0.55+uBass*0.8), a*vGlow);
       }`,
@@ -88,7 +88,7 @@ export function createOrb(canvas: HTMLCanvasElement) {
   scene.add(pts)
 
   // orbit rings
-  const ringMat = new THREE.MeshBasicMaterial({ color: 0x7cf2c4, transparent: true, opacity: 0.08, blending: THREE.AdditiveBlending, depthWrite: false })
+  const ringMat = new THREE.MeshBasicMaterial({ color: 0x8fd19e, transparent: true, opacity: 0.08, blending: THREE.AdditiveBlending, depthWrite: false })
   const rings: THREE.Mesh[] = []
   for (let i = 0; i < 3; i++) {
     const r = new THREE.Mesh(new THREE.TorusGeometry(1.95 + i * 0.16, 0.004, 8, 160), ringMat)
@@ -115,7 +115,7 @@ export function createOrb(canvas: HTMLCanvasElement) {
       r.rotation.z = t * (0.05 + i * 0.03) * (i % 2 ? -1 : 1)
       r.scale.setScalar(1 + sm[0] * 0.08 * (i + 1))
     })
-    ringMat.opacity = 0.06 + sm[2] * 0.3
+    ringMat.opacity = 0.1 + sm[2] * 0.3
   }
 
   return { dispose: () => stage.dispose() }

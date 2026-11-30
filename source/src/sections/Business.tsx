@@ -103,9 +103,9 @@ export function Market() {
 }
 
 const PHASES = [
-  { n: 'Phase 01', h: 'Improve banana monitoring', p: 'Refine prediction and sensor accuracy on the banana prototype.' },
+  { n: 'Phase 01', h: 'Three fruit models', p: 'Banana, papaya and tomato detectors on one prototype. Refining accuracy now.' },
   { n: 'Phase 02', h: 'Industry integration', p: 'Field trials with exporters and warehouses, on a real receiving line.' },
-  { n: 'Phase 03', h: 'Multi-fruit expansion', p: 'Adapt the models to other climacteric fruits.' },
+  { n: 'Phase 03', h: 'More fruits', p: 'Extend the models to other climacteric fruits, such as mango and avocado.' },
   { n: 'Long-term', h: 'Smarter supply chains', p: 'Better storage and distribution decisions, end to end.' },
 ]
 
@@ -133,7 +133,7 @@ export function Roadmap() {
 
 const BUILT = [
   'An ESP32-CAM image-capture pipeline for the inspection area.',
-  'A visual ripeness classification stage that can surface variation within a bunch.',
+  'Ripeness models for bananas, papayas and tomatoes that can surface variation within a crate.',
   'An ethylene-sensing layer used as additional box-level context.',
   'A flag step: configured conditions can route a box to staff review.',
 ]

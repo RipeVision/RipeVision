@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { QUESTIONS, ROWS, COUNT } from '../data/survey-data'
-import { aggregate, rowSearchText, tokenizeMulti } from '../lib/survey'
-import { useInView, useReveal, useSectionProgress } from '../lib/hooks'
+import { ROWS, COUNT } from '../data/survey-data'
+import { tokenizeMulti } from '../lib/survey'
+import { useReveal, useSectionProgress } from '../lib/hooks'
 import { webglAvailable } from '../three/engine'
 import type { SurveyState } from '../three/survey3d'
 
@@ -27,7 +27,7 @@ function buildChapters(): Chapter[] {
     {
       eyebrow: 'Survey · 58 respondents',
       h: `${COUNT} people. Ten questions.`,
-      p: 'We asked households how they buy fruit and how much of it they throw away. Every cube is one real respondent — keep scrolling and watch them sort themselves by answer.',
+      p: 'We asked households how they buy fruit and how much of it they throw away. Every cube is one real respondent.',
       options: [],
       values: null,
     },
@@ -48,7 +48,7 @@ function buildChapters(): Chapter[] {
       p: `${banana} of ${COUNT} respondents (${pct(banana)}%) named bananas when asked which fruit they most often get the ripening time wrong for — far ahead of mangoes and avocados.`,
       options: [
         { label: 'Named bananas', color: '#F4C430', match: (v) => tokenizeMulti(v).includes('Bananas') },
-        { label: 'Other fruit only', color: '#5E6B64', match: (v) => !tokenizeMulti(v).includes('Bananas') },
+        { label: 'Other fruit only', color: '#9AA59E', match: (v) => !tokenizeMulti(v).includes('Bananas') },
       ],
       values: q5,
     },
@@ -82,7 +82,7 @@ function buildChapters(): Chapter[] {
       p: `${frustrated} of ${COUNT} rate the frustration or guilt of missing the ripening window a 4 or 5 out of 5.`,
       options: ['1', '2', '3', '4', '5'].map((n, k) => ({
         label: n,
-        color: ['#7CF2C4', '#8FD36A', '#F4C430', '#FFA24C', '#FF5A4E'][k],
+        color: ['#3FA37A', '#8FD36A', '#F4C430', '#FFA24C', '#FF5A4E'][k],
         match: (v: string) => v === n,
       })),
       values: q8,
@@ -94,7 +94,7 @@ function buildChapters(): Chapter[] {
       options: [
         { label: 'Yes, absolutely', color: '#8FD36A', match: (v) => v === 'Yes, absolutely' },
         { label: 'Yes, for fruit I waste often', color: '#F4C430', match: (v) => v.startsWith('Yes, if') },
-        { label: 'No', color: '#5E6B64', match: (v) => v.startsWith('No') },
+        { label: 'No', color: '#9AA59E', match: (v) => v.startsWith('No') },
       ],
       values: q10,
     },
@@ -200,76 +200,6 @@ function SurveyScene({ chapters }: { chapters: Chapter[] }) {
   )
 }
 
-/* ---------- all ten charts ---------- */
-function Chart({ qi }: { qi: number }) {
-  const [ref, inView] = useInView<HTMLDivElement>(0.2)
-  const data = useMemo(() => aggregate(qi), [qi])
-  const q = data.question
-  return (
-    <div className={'chart' + (inView ? ' in' : '')} ref={ref}>
-      <span className="chart-n">Q{qi + 1}</span>
-      <h4>{q.text}</h4>
-      <div className="bars">
-        {data.rows.map((r, i) => (
-          <div className="bar" key={r.label} style={{ ['--w' as string]: r.width + '%', ['--i' as string]: i }}>
-            <span className="bar-label" title={r.label}>{r.label}</span>
-            <span className="bar-track"><span className="bar-fill" /></span>
-            <span className="bar-val">{r.count}<small> · {r.pct}%</small></span>
-          </div>
-        ))}
-      </div>
-      {q.multi && q.footnote && <p className="chart-foot">{q.footnote}</p>}
-    </div>
-  )
-}
-
-function Explorer() {
-  const [query, setQuery] = useState('')
-  const hay = useMemo(() => ROWS.map((row) => ({ row, h: rowSearchText(row) })), [])
-  const rows = useMemo(() => {
-    const q = query.trim().toLowerCase()
-    return q ? hay.filter((r) => r.h.includes(q)) : hay
-  }, [query, hay])
-  return (
-    <div className="explorer" data-reveal>
-      <div className="explorer-bar">
-        <div className="search">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search answers — try “bananas” or “rotten”" aria-label="Search survey answers" />
-        </div>
-        <span className="mono muted">{rows.length} of {ROWS.length} responses</span>
-      </div>
-      <div className="table-wrap" tabIndex={0} aria-label="Raw survey responses table">
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              {QUESTIONS.map((q, i) => (
-                <th key={q.id} title={q.text}>Q{i + 1}. {q.text.length > 70 ? q.text.slice(0, 68) + '…' : q.text}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map(({ row }) => {
-              const idx = ROWS.indexOf(row)
-              return (
-                <tr key={idx}>
-                  <td className="mono muted">{String(idx + 1).padStart(2, '0')}</td>
-                  {row.map((c, i) => <td key={i}>{c}</td>)}
-                </tr>
-              )
-            })}
-            {rows.length === 0 && (
-              <tr><td colSpan={QUESTIONS.length + 1} className="empty">No responses match “{query}”.</td></tr>
-            )}
-          </tbody>
-        </table>
-      </div>
-      <p className="note">Answers are shown exactly as submitted (official survey responses up to 3 November 2026). Submission timestamps are intentionally excluded.</p>
-    </div>
-  )
-}
-
 export function Survey() {
   const chapters = useMemo(buildChapters, [])
   const ref = useReveal<HTMLDivElement>()
@@ -280,32 +210,12 @@ export function Survey() {
           <span className="eyebrow" data-reveal>Field research · consumer survey</span>
           <h2 className="display" data-reveal>What 58 people <em>told us.</em></h2>
           <p className="lede" data-reveal>
-            Before building hardware we asked the people at the end of the chain. The answers are
-            unedited — the 3D view below sorts the actual respondents, answer by answer.
+            Before building hardware we asked the people at the end of the chain. Each cube below is
+            one real respondent. Scroll, and they sort themselves by answer.
           </p>
         </div>
       </section>
       <SurveyScene chapters={chapters} />
-      <section className="section survey-all">
-        <div className="wrap">
-          <SurveyAll />
-        </div>
-      </section>
-    </div>
-  )
-}
-
-function SurveyAll() {
-  const ref = useReveal<HTMLDivElement>()
-  return (
-    <div ref={ref}>
-      <span className="eyebrow" data-reveal>Every question, every answer</span>
-      <h2 className="display" data-reveal>The full survey.</h2>
-      <p className="lede" data-reveal>All ten questions with counts and share of answers — then the raw table, searchable.</p>
-      <div className="charts">
-        {QUESTIONS.map((_, i) => <Chart qi={i} key={i} />)}
-      </div>
-      <Explorer />
     </div>
   )
 }

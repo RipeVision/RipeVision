@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useReveal } from '../lib/hooks'
 
 const FAQ = [
-  { q: 'What does RipeVision inspect?', a: 'Banana bunches, using camera images and AI-based ripeness classification, alongside ethylene presence as an additional box-level signal.' },
+  { q: 'What does RipeVision inspect?', a: 'Bananas, papayas and tomatoes. Each fruit has its own ripeness model that reads camera images, and an ethylene sensor adds a second signal from the box.' },
   { q: 'Does it replace quality teams?', a: 'No. The goal is repeatable information and flags on boxes that may need attention. People remain responsible for inspection, handling and final decisions.' },
   { q: 'What happens when a box is flagged?', a: 'Staff can review ripeness outliers and elevated readings, then take appropriate steps under their own operating procedures.' },
   { q: 'Is RipeVision commercially deployed?', a: 'No. RipeVision is a research project and working prototype, not a commercial product. The survey figures on this page are descriptive summaries of 58 responses — not proof of product performance or a market estimate. Commercial claims will follow representative validation testing.' },
@@ -43,7 +43,7 @@ export function Contact() {
         <span className="eyebrow" data-reveal>Next step</span>
         <h2 className="display contact-h" data-reveal>We&rsquo;d like your view <em>before we test further.</em></h2>
         <p className="lede" data-reveal>
-          If you&rsquo;re part of the banana supply chain — import, export, ripening, warehousing or
+          If you&rsquo;re part of the fruit supply chain — import, export, ripening, warehousing or
           quality — tell us what a flagged box should actually change for you, whether a field
           evaluation on a real receiving line would be meaningful, or which questions the research
           should answer first.
@@ -81,13 +81,13 @@ export function Logo() {
     <svg className="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
       <defs>
         <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#7CF2C4" />
-          <stop offset="1" stopColor="#F2C230" />
+          <stop offset="0" stopColor="#2E7D4F" />
+          <stop offset="1" stopColor="#E2B93B" />
         </linearGradient>
       </defs>
       <rect x="1.5" y="1.5" width="29" height="29" rx="9" fill="none" stroke="url(#lg)" strokeWidth="1.5" />
-      <path d="M8 19c3.5 5 12 5 16-3-2.6 2.2-8.4 3.4-12.6-1.6" fill="none" stroke="#F2C230" strokeWidth="2.2" strokeLinecap="round" />
-      <circle cx="21" cy="10.5" r="2.2" fill="#7CF2C4" />
+      <path d="M8 19c3.5 5 12 5 16-3-2.6 2.2-8.4 3.4-12.6-1.6" fill="none" stroke="#E2B93B" strokeWidth="2.2" strokeLinecap="round" />
+      <circle cx="21" cy="10.5" r="2.2" fill="#2E7D4F" />
     </svg>
   )
 }

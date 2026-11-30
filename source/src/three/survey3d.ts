@@ -29,18 +29,19 @@ export function createSurvey3D(
 ) {
   const mobile = isMobile()
   FOOT = mobile ? 2 : 3
-  const stage = new Stage(canvas, { bloom: { strength: 0.35, radius: 0.35, threshold: 0.88 }, env: true, fov: 34, exposure: 1.05 })
+  const stage = new Stage(canvas, { env: true, fov: 34, exposure: 1.0 })
   stage.damping = 3.4
   const { scene, camera } = stage
-  scene.background = new THREE.Color(0x070a08)
-  scene.fog = new THREE.Fog(0x070a08, 9, 26)
+  scene.background = new THREE.Color(0xdfe8d7)
+  scene.fog = new THREE.Fog(0xdfe8d7, 11, 28)
+  stage.renderer.toneMapping = THREE.NeutralToneMapping
   scene.environmentIntensity = 0.5
 
-  scene.add(new THREE.HemisphereLight(0xe9f2ea, 0x0a0e0b, 0.7))
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xcfd8cc, 1.1))
   const key = new THREE.DirectionalLight(0xfff0d6, 2.2)
   key.position.set(4, 8, 6)
   scene.add(key)
-  const rim = new THREE.DirectionalLight(0x7cf2c4, 1.4)
+  const rim = new THREE.DirectionalLight(0xdff3e6, 0.8)
   rim.position.set(-5, 3, -6)
   scene.add(rim)
 
@@ -57,8 +58,8 @@ export function createSurvey3D(
         float gx = smoothstep(0.02,0.0, abs(fract(vW.x/0.3)-0.5)-0.48);
         float gz = smoothstep(0.02,0.0, abs(fract(vW.z/0.3)-0.5)-0.48);
         float fade = 1.0 - smoothstep(1.0, 9.0, r);
-        vec3 col = mix(vec3(0.49,0.95,0.77), vec3(0.95,0.76,0.19), 0.3);
-        float a = (rings*0.035 + max(gx,gz)*0.012)*fade + (1.0-smoothstep(0.0,5.0,r))*0.006;
+        vec3 col = vec3(0.16,0.36,0.26);
+        float a = (rings*0.08 + max(gx,gz)*0.05)*fade + (1.0-smoothstep(0.0,5.0,r))*0.02;
         gl_FragColor = vec4(col, a);
       }`,
   })
@@ -83,7 +84,7 @@ export function createSurvey3D(
     dp[i * 3 + 2] = (hash(i * 3.3) - 0.5) * 14
   }
   dustGeo.setAttribute('position', new THREE.BufferAttribute(dp, 3))
-  const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ color: 0x9fe9c8, size: 0.025, transparent: true, opacity: 0.45, depthWrite: false }))
+  const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ color: 0x6f9c82, size: 0.022, transparent: true, opacity: 0.35, depthWrite: false }))
   scene.add(dust)
 
   // precompute layouts
@@ -102,7 +103,7 @@ export function createSurvey3D(
         const r = Math.sqrt(1 - y * y)
         const th = j * 2.39996323
         pos.push(new THREE.Vector3(Math.cos(th) * r * R, 1.75 + y * R, Math.sin(th) * r * R))
-        col.push(new THREE.Color(j % 5 === 0 ? '#F4C430' : '#7CF2C4').convertSRGBToLinear())
+        col.push(new THREE.Color(j % 5 === 0 ? '#E9B949' : '#3FA37A').convertSRGBToLinear())
       }
       return { pos, col, colTops, nCols: 0 }
     }
@@ -112,7 +113,7 @@ export function createSurvey3D(
       const o = st.assign[j]
       if (o < 0) {
         pos.push(new THREE.Vector3((hash(j) - 0.5) * 10, -2, -6))
-        col.push(new THREE.Color('#333'))
+        col.push(new THREE.Color('#bccab3'))
         continue
       }
       pos.push(columnSlot(o, nCols, fill[o]++, colPitch))
