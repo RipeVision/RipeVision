@@ -28,9 +28,6 @@ export const TIMELINE = {
   dive: [0.66, 0.93] as const,
 }
 
-const SKIN = '#C89070'
-const SHIRT = '#D46F45'
-const PANTS = '#1F2B25'
 
 export interface ScannerHandle {
   setProgress: (p: number) => void
@@ -86,40 +83,150 @@ export function createScanner(canvas: HTMLCanvasElement): ScannerHandle {
   disc.position.y = 0.001
   scene.add(disc)
 
-  /* ---------------- person ---------------- */
+  /* ---------------- person (styled after the lookbook boy) ---------------- */
   const person = new THREE.Group()
   person.position.set(-1.15, 0, 0)
   scene.add(person)
-  const mSkin = new THREE.MeshStandardMaterial({ color: SKIN, roughness: 0.75 })
-  const mShirt = new THREE.MeshStandardMaterial({ color: SHIRT, roughness: 0.85 })
-  const mPants = new THREE.MeshStandardMaterial({ color: PANTS, roughness: 0.9 })
-  const mShoe = new THREE.MeshStandardMaterial({ color: '#1E2420', roughness: 0.6 })
-  const mHair = new THREE.MeshStandardMaterial({ color: '#2A211C', roughness: 0.9 })
   const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z)
 
-  for (const z of [-0.1, 0.1]) {
-    person.add(limb(0.085, V(0, 0.12, z), V(0, 0.9, z), mPants))
-    const shoe = new THREE.Mesh(new RoundedBoxGeometry(0.26, 0.08, 0.12, 2, 0.03), mShoe)
-    shoe.position.set(0.05, 0.04, z)
-    shoe.castShadow = true
-    person.add(shoe)
+  // fabric textures drawn in code: ribbed charcoal knit, light washed denim
+  const knitTex = (() => {
+    const { ctx, tex } = canvasTexture(128, 128)
+    ctx.fillStyle = '#4A4B4E'
+    ctx.fillRect(0, 0, 128, 128)
+    for (let x = 0; x < 128; x += 8) {
+      ctx.fillStyle = 'rgba(0,0,0,0.28)'
+      ctx.fillRect(x, 0, 2, 128)
+      ctx.fillStyle = 'rgba(255,255,255,0.06)'
+      ctx.fillRect(x + 3, 0, 3, 128)
+    }
+    for (let i = 0; i < 400; i++) {
+      ctx.fillStyle = `rgba(${hash(i) > 0.5 ? '255,255,255' : '0,0,0'},0.05)`
+      ctx.fillRect(hash(i * 1.3) * 128, hash(i * 2.7) * 128, 2, 3)
+    }
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping
+    tex.repeat.set(6, 3)
+    return tex
+  })()
+  const denimTex = (() => {
+    const { ctx, tex } = canvasTexture(128, 128)
+    ctx.fillStyle = '#93AFCF'
+    ctx.fillRect(0, 0, 128, 128)
+    for (let i = 0; i < 128; i += 3) {
+      ctx.strokeStyle = `rgba(60,90,130,${0.08 + hash(i) * 0.08})`
+      ctx.beginPath()
+      ctx.moveTo(i, 0)
+      ctx.lineTo(i + 40, 128)
+      ctx.stroke()
+    }
+    for (let i = 0; i < 300; i++) {
+      ctx.fillStyle = 'rgba(255,255,255,0.08)'
+      ctx.fillRect(hash(i * 3.1) * 128, hash(i * 4.3) * 128, 1, 4)
+    }
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping
+    tex.repeat.set(3, 4)
+    return tex
+  })()
+  const mSkin = new THREE.MeshStandardMaterial({ color: '#C99372', roughness: 0.6 })
+  const mKnit = new THREE.MeshStandardMaterial({ map: knitTex, bumpMap: knitTex, bumpScale: 1.2, roughness: 0.95 })
+  const mDenim = new THREE.MeshStandardMaterial({ map: denimTex, roughness: 0.9 })
+  const mShoe = new THREE.MeshStandardMaterial({ color: '#9C9E9F', roughness: 0.7 })
+  const mSole = new THREE.MeshStandardMaterial({ color: '#F1F0EC', roughness: 0.6 })
+  const mHair = new THREE.MeshStandardMaterial({ color: '#1F1915', roughness: 0.85 })
+
+  const lathe = (pts: [number, number][], mat: THREE.Material, seg = 32) => {
+    const m = new THREE.Mesh(new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), seg), mat)
+    m.castShadow = true
+    return m
   }
-  const torso = limb(0.2, V(0, 1.0, 0), V(0, 1.3, 0), mShirt)
-  torso.scale.set(0.82, 1, 1.18)
+
+  // wide-leg jeans with a soft break over the shoes
+  for (const z of [-0.105, 0.105]) {
+    const leg = lathe([[0.128, 0.06], [0.132, 0.08], [0.128, 0.3], [0.112, 0.52], [0.1, 0.72], [0.105, 0.86], [0.11, 0.95], [0, 0.97]], mDenim)
+    leg.position.z = z
+    leg.scale.set(1.12, 1, 0.95)
+    person.add(leg)
+    const sole = new THREE.Mesh(new RoundedBoxGeometry(0.31, 0.04, 0.13, 3, 0.018), mSole)
+    sole.position.set(0.1, 0.02, z)
+    sole.castShadow = true
+    person.add(sole)
+    const upper = new THREE.Mesh(new THREE.CapsuleGeometry(0.052, 0.17, 6, 16), mShoe)
+    upper.rotation.z = Math.PI / 2
+    upper.scale.set(0.95, 1, 1.15)
+    upper.position.set(0.11, 0.075, z)
+    upper.castShadow = true
+    person.add(upper)
+  }
+  const seat = new THREE.Mesh(new THREE.SphereGeometry(0.2, 32, 16), mDenim)
+  seat.scale.set(0.78, 0.55, 1.18)
+  seat.position.y = 0.94
+  person.add(seat)
+
+  // oversized crew knit
+  const torso = lathe([[0, 0.86], [0.2, 0.87], [0.215, 0.9], [0.205, 1.05], [0.215, 1.22], [0.2, 1.36], [0.15, 1.45], [0.075, 1.5], [0, 1.5]], mKnit, 40)
+  torso.scale.set(0.78, 1, 1.2)
   person.add(torso)
-  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.12, 12), mSkin)
-  neck.position.set(0.01, 1.52, 0)
+  const hem = new THREE.Mesh(new THREE.TorusGeometry(0.205, 0.022, 10, 40), mKnit)
+  hem.rotation.x = Math.PI / 2
+  hem.scale.set(0.78, 1.2, 1)
+  hem.position.y = 0.895
+  person.add(hem)
+  const collar = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.016, 10, 28), mKnit)
+  collar.rotation.x = Math.PI / 2
+  collar.position.set(0.01, 1.5, 0)
+  person.add(collar)
+
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.056, 0.12, 16), mSkin)
+  neck.position.set(0.01, 1.54, 0)
   person.add(neck)
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.125, 32, 24), mSkin)
-  head.position.set(0.02, 1.66, 0)
-  head.scale.set(1, 1.08, 0.94)
-  head.castShadow = true
+
+  // head group: face, ears, nose and a mop of curls
+  const head = new THREE.Group()
+  head.position.set(0.02, 1.68, 0)
   person.add(head)
-  const hair = new THREE.Mesh(new THREE.SphereGeometry(0.135, 32, 16, 0, Math.PI * 2, 0, 1.45), mHair)
-  hair.position.set(-0.012, 1.675, 0)
-  hair.rotation.z = 0.5
-  hair.scale.set(1, 1.05, 0.98)
-  person.add(hair)
+  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.112, 40, 30), mSkin)
+  skull.scale.set(1.02, 1.12, 0.92)
+  skull.castShadow = true
+  head.add(skull)
+  const jaw = new THREE.Mesh(new THREE.SphereGeometry(0.085, 24, 16), mSkin)
+  jaw.position.set(0.03, -0.06, 0)
+  jaw.scale.set(1, 0.8, 0.95)
+  head.add(jaw)
+  const nose = new THREE.Mesh(new THREE.SphereGeometry(0.02, 14, 10), mSkin)
+  nose.scale.set(0.9, 1.3, 0.9)
+  nose.position.set(0.108, -0.015, 0)
+  head.add(nose)
+  for (const s of [-1, 1]) {
+    const ear = new THREE.Mesh(new THREE.SphereGeometry(0.022, 12, 10), mSkin)
+    ear.scale.set(0.6, 1.2, 0.5)
+    ear.position.set(-0.005, -0.01, 0.1 * s)
+    head.add(ear)
+  }
+  const curlGeo = new THREE.IcosahedronGeometry(0.036, 1)
+  const CURLS = 320
+  const curls = new THREE.InstancedMesh(curlGeo, mHair, CURLS)
+  curls.castShadow = true
+  const cm = new THREE.Matrix4()
+  const dir = new THREE.Vector3()
+  let ci = 0
+  for (let i = 0; ci < CURLS && i < 520; i++) {
+    // fibonacci points on the head, kept to the crown, back and sides
+    const yN = 1 - (i / 519) * 2
+    const r = Math.sqrt(1 - yN * yN)
+    const th = i * 2.39996323
+    dir.set(Math.cos(th) * r, yN, Math.sin(th) * r)
+    const front = dir.x > 0.35 && dir.y < 0.55
+    if (front || (dir.y < 0.25 && dir.x > 0.05) || (dir.y < -0.05 && dir.x > -0.2) || dir.y < -0.45) continue
+    const s = 0.75 + hash(i * 1.7) * 0.6
+    cm.compose(
+      V(dir.x * 0.118, dir.y * 0.13 + 0.025, dir.z * 0.11).addScaledVector(dir, 0.012 + hash(i) * 0.012),
+      new THREE.Quaternion().setFromEuler(new THREE.Euler(hash(i * 3) * 6, hash(i * 5) * 6, 0)),
+      V(s, s, s),
+    )
+    curls.setMatrixAt(ci++, cm)
+  }
+  curls.count = ci
+  head.add(curls)
 
   // arms + device pivot at the shoulders so the whole rig can be raised
   const rig = new THREE.Group()
@@ -128,15 +235,29 @@ export function createScanner(canvas: HTMLCanvasElement): ScannerHandle {
   const HANDS_X = 0.62
   const DS = 1.35
   for (const s of [-1, 1]) {
-    const sh = V(0, 0, 0.2 * s)
-    const el = V(0.28, -0.26, 0.25 * s)
-    const hd = V(HANDS_X, -0.11, 0.15 * s)
-    rig.add(limb(0.062, sh, el, mShirt))
-    rig.add(limb(0.05, el, hd, mSkin))
-    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.052, 16, 12), mSkin)
-    hand.position.copy(hd)
-    hand.scale.set(1.1, 1.2, 0.8)
-    rig.add(hand)
+    const sh = V(0, 0, 0.21 * s)
+    const el = V(0.27, -0.27, 0.25 * s)
+    const wr = V(HANDS_X - 0.07, -0.13, 0.17 * s)
+    const hd = V(HANDS_X, -0.11, 0.155 * s)
+    const shoulder = new THREE.Mesh(new THREE.SphereGeometry(0.085, 20, 14), mKnit)
+    shoulder.position.copy(sh)
+    rig.add(shoulder)
+    rig.add(limb(0.072, sh, el, mKnit))
+    rig.add(limb(0.064, el, wr, mKnit))
+    const cuff = new THREE.Mesh(new THREE.TorusGeometry(0.058, 0.014, 8, 20), mKnit)
+    cuff.position.copy(wr)
+    cuff.quaternion.setFromUnitVectors(V(0, 0, 1), wr.clone().sub(el).normalize())
+    rig.add(cuff)
+    rig.add(limb(0.035, wr, hd, mSkin))
+    // hand: flat palm on the device's side, thumb on the back, fingers on the front
+    const palm = new THREE.Mesh(new RoundedBoxGeometry(0.085, 0.075, 0.035, 3, 0.015), mSkin)
+    palm.position.copy(hd).add(V(0.01, 0, 0.012 * s))
+    palm.castShadow = true
+    rig.add(palm)
+    const thumb = limb(0.014, hd.clone().add(V(-0.03, 0.02, -0.02 * s)), hd.clone().add(V(-0.04, 0.045, -0.05 * s)), mSkin)
+    rig.add(thumb)
+    const fingers = limb(0.016, hd.clone().add(V(0.045, 0.02, -0.005 * s)), hd.clone().add(V(0.05, -0.03, -0.04 * s)), mSkin)
+    rig.add(fingers)
   }
 
   /* ---------------- the prototype ---------------- */
@@ -445,7 +566,7 @@ export function createScanner(canvas: HTMLCanvasElement): ScannerHandle {
     const raise = smooth((p - TIMELINE.raise[0]) / (TIMELINE.raise[1] - TIMELINE.raise[0]))
     rig.rotation.z = lerp(-0.62, 0, raise) + Math.sin(t * 1.3) * 0.004 * (1 - smooth((p - 0.6) / 0.1))
     rig.rotation.y = Math.sin(t * 0.7) * 0.006 * (1 - smooth((p - 0.6) / 0.1))
-    torso.scale.x = 0.82 + Math.sin(t * 1.6) * 0.006
+    torso.scale.x = 0.78 + Math.sin(t * 1.6) * 0.006
     head.rotation.z = lerp(0.12, -0.18, raise)
     person.updateMatrixWorld(true)
 
