@@ -184,14 +184,25 @@ export function createScanner(canvas: HTMLCanvasElement): ScannerHandle {
   const head = new THREE.Group()
   head.position.set(0.02, 1.68, 0)
   person.add(head)
-  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.112, 40, 30), mSkin)
+  // one continuous head shape: the lower half narrows into a jaw and chin, so there is no seam
+  const skullGeo = new THREE.SphereGeometry(0.112, 48, 36)
+  {
+    const sp = skullGeo.attributes.position
+    const hv = new THREE.Vector3()
+    for (let i = 0; i < sp.count; i++) {
+      hv.fromBufferAttribute(sp, i)
+      const low = smooth(-hv.y / 0.112) // 0 at the middle, 1 at the bottom
+      hv.z *= 1 - 0.28 * low
+      hv.x = hv.x * (1 - 0.12 * low) + 0.022 * low
+      hv.y -= 0.012 * low
+      sp.setXYZ(i, hv.x, hv.y, hv.z)
+    }
+    skullGeo.computeVertexNormals()
+  }
+  const skull = new THREE.Mesh(skullGeo, mSkin)
   skull.scale.set(1.02, 1.12, 0.92)
   skull.castShadow = true
   head.add(skull)
-  const jaw = new THREE.Mesh(new THREE.SphereGeometry(0.085, 24, 16), mSkin)
-  jaw.position.set(0.03, -0.06, 0)
-  jaw.scale.set(1, 0.8, 0.95)
-  head.add(jaw)
   const nose = new THREE.Mesh(new THREE.SphereGeometry(0.02, 14, 10), mSkin)
   nose.scale.set(0.9, 1.3, 0.9)
   nose.position.set(0.108, -0.015, 0)
