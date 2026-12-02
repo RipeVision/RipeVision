@@ -72,6 +72,12 @@ export function Footer() {
         <span className="mono muted">Detect. Decide. Act.</span>
         <span className="muted">© {new Date().getFullYear()} RipeVision · Research &amp; field insights</span>
       </div>
+      <p className="wrap credits">
+        Fruit photos via Wikimedia Commons:{' '}
+        <a href="https://commons.wikimedia.org/wiki/File:Bananas_(white_background).jpg" target="_blank" rel="noreferrer">bananas</a> by Justus Blümer (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">CC BY 2.0</a>),{' '}
+        <a href="https://commons.wikimedia.org/wiki/File:Papaya_cross_section_BNC.jpg" target="_blank" rel="noreferrer">papaya</a> by Prathyush Thomas (<a href="https://www.gnu.org/licenses/old-licenses/fdl-1.2.html" target="_blank" rel="noreferrer">GFDL 1.2</a>),{' '}
+        <a href="https://commons.wikimedia.org/wiki/File:Tomato_je.jpg" target="_blank" rel="noreferrer">tomatoes</a> by Softeis (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer">CC BY-SA 3.0</a>). Backgrounds removed.
+      </p>
     </footer>
   )
 }

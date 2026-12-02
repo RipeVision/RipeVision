@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
-import { webglAvailable } from '../three/engine'
-import type { FruitKind } from '../three/fruitViewer'
+
+type FruitKind = 'banana' | 'papaya' | 'tomato'
 
 const FRUITS: { kind: FruitKind; word: string; title: string; p: string; stages: string; bg: string; ink: string }[] = [
   {
@@ -42,27 +42,22 @@ const GRAIN =
 
 type Role = 'center' | 'left' | 'right'
 
-function FruitCanvas({ kind, gl }: { kind: FruitKind; gl: boolean }) {
-  const ref = useRef<HTMLCanvasElement>(null)
-  useEffect(() => {
-    if (!gl || !ref.current) return
-    let dead = false
-    let v: { dispose: () => void } | null = null
-    const c = ref.current
-    import('../three/fruitViewer').then(({ createFruitViewer }) => {
-      if (!dead) v = createFruitViewer(c, kind)
-    })
-    return () => { dead = true; v?.dispose() }
-  }, [kind, gl])
-  if (!gl) return <div className={'fruit-fallback fruit-fallback--' + kind} />
-  return <canvas ref={ref} aria-hidden="true" />
+// Real photos (Wikimedia Commons, credited in the footer), cut out onto transparent backgrounds
+const PHOTO: Record<FruitKind, { src: string; w: number; h: number; alt: string }> = {
+  banana: { src: './img/fruits/banana.webp', w: 1042, h: 716, alt: 'A bunch of ripe bananas' },
+  papaya: { src: './img/fruits/papaya.webp', w: 854, h: 698, alt: 'A whole papaya beside a halved papaya showing its seeds' },
+  tomato: { src: './img/fruits/tomato.webp', w: 1031, h: 810, alt: 'Four red tomatoes on the vine' },
+}
+
+function FruitPhoto({ kind }: { kind: FruitKind }) {
+  const p = PHOTO[kind]
+  return <img className="fruit-photo" src={p.src} width={p.w} height={p.h} alt={p.alt} draggable={false} decoding="async" />
 }
 
 export function Fruits() {
   const [active, setActive] = useState(0)
   const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && window.innerWidth < 640)
   const lock = useRef(false)
-  const [gl] = useState(() => webglAvailable())
 
   useEffect(() => {
     const on = () => setIsMobile(window.innerWidth < 640)
@@ -84,9 +79,9 @@ export function Fruits() {
       transition: `transform ${MS}ms ${EASE}, filter ${MS}ms ${EASE}, opacity ${MS}ms ${EASE}, left ${MS}ms ${EASE}, bottom ${MS}ms ${EASE}`,
     }
     if (role === 'center')
-      return { ...base, left: '50%', bottom: isMobile ? '17%' : '0%', transform: 'translateX(-50%) scale(1)', filter: 'none', opacity: 1, zIndex: 20 }
-    const side = role === 'left' ? (isMobile ? '18%' : '30%') : isMobile ? '82%' : '70%'
-    return { ...base, left: side, bottom: isMobile ? '36%' : '30%', transform: `translateX(-50%) scale(${isMobile ? 0.28 : 0.3})`, filter: 'blur(2px)', opacity: 0.85, zIndex: 10 }
+      return { ...base, left: '50%', bottom: isMobile ? '24%' : '12%', transform: 'translateX(-50%) scale(1)', filter: 'none', opacity: 1, zIndex: 20 }
+    const side = role === 'left' ? (isMobile ? '14%' : '22%') : isMobile ? '86%' : '78%'
+    return { ...base, left: side, bottom: isMobile ? '44%' : '36%', transform: `translateX(-50%) scale(${isMobile ? 0.3 : 0.32})`, filter: 'blur(2px)', opacity: 0.85, zIndex: 10 }
   }
 
   const f = FRUITS[active]
@@ -116,7 +111,7 @@ export function Fruits() {
         <div className="fruits-carousel">
           {FRUITS.map((x, i) => (
             <div key={x.kind} className="fruit-item" style={style(roleOf(i))} onClick={() => roleOf(i) !== 'center' && navigate(roleOf(i) === 'right' ? 'next' : 'prev')}>
-              <FruitCanvas kind={x.kind} gl={gl} />
+              <FruitPhoto kind={x.kind} />
             </div>
           ))}
         </div>
