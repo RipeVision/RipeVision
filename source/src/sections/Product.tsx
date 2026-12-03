@@ -17,9 +17,9 @@ const HARDWARE_IMAGE = '' // e.g. './img/hardware.webp'
 /* ---------------- How it works + the product ---------------- */
 
 const STEPS = [
-  { icon: ScanLine, h: 'Point', p: 'Hold the unit over a crate at your receiving dock or before loading.' },
-  { icon: Camera, h: 'Capture', p: 'The camera images every bunch while the ethylene sensor reads the air in the box.' },
-  { icon: ClipboardList, h: 'Read', p: 'Each crate gets a ripeness stage. Crates that are ripening too fast are flagged for your QC team.' },
+  { icon: ScanLine, h: 'Point', p: 'Carry the handheld scanner to a crate at your receiving dock or before loading.' },
+  { icon: Camera, h: 'Capture', p: 'Press the button. The camera photographs the fruit while the ethylene sensor reads the air in the box.' },
+  { icon: ClipboardList, h: 'Read', p: 'The reading is sent wirelessly to the receiver on your laptop. Each crate gets a ripeness stage, and fast-ripening crates are flagged.' },
 ]
 
 export function HowItWorks() {
@@ -69,11 +69,11 @@ export function HowItWorks() {
               )}
             </div>
             <span className="label">Hardware</span>
-            <h3>The inspection unit</h3>
+            <h3>A two-part inspection kit</h3>
             <ul>
-              <li>ESP32 camera for colour and skin analysis</li>
-              <li>Ethylene gas sensor for a second ripeness signal</li>
-              <li>Handheld, so it goes to the crate, not the other way round</li>
+              <li><b>Handheld scanner:</b> carry it to any crate and press the button to take a photo. It has an ESP32 camera and an ethylene gas sensor.</li>
+              <li><b>Receiver:</b> a small ESP32 that plugs into your laptop. The two talk wirelessly over ESP-NOW, so no Wi-Fi network is needed.</li>
+              <li>Each reading appears live on your laptop the moment the photo is taken.</li>
             </ul>
           </div>
           <div className="offer-card">
@@ -87,7 +87,7 @@ export function HowItWorks() {
             <span className="label">Software</span>
             <h3>The local dashboard</h3>
             <ul>
-              <li>Runs locally on a computer at your site</li>
+              <li>Runs locally on your laptop and shows live readings from the receiver</li>
               <li>Our ripeness detection models for banana, papaya and tomato</li>
               <li>Crate history, flagged crates and ripeness trends</li>
               <li>Works offline, so your data stays on your premises</li>
@@ -142,7 +142,7 @@ export function Customers() {
 /* ---------------- Pilot offer ---------------- */
 
 const PILOT = [
-  { icon: HardDrive, h: 'A RipeVision unit', p: 'The inspection hardware, ready to use at one inspection point.' },
+  { icon: HardDrive, h: 'A RipeVision kit', p: 'The handheld scanner and the laptop receiver, ready for one inspection point.' },
   { icon: Cpu, h: 'The local software', p: 'Installed on your computer, with the model for your fruit.' },
   { icon: Wrench, h: 'Setup with your team', p: 'We set it up on your line and train the people who will use it.' },
   { icon: ShieldCheck, h: 'A results report', p: 'What was scanned, what was flagged and how it compared with your own checks.' },

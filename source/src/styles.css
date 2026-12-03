@@ -667,3 +667,4 @@ main > .section:nth-of-type(even) { background: var(--bg); }
 .research-stats > div:nth-child(3) { background: var(--yellow); color: rgba(18, 26, 21, 0.78); }
 .research-stats > div:nth-child(3) b { color: var(--ink); }
 .research-stats b { font-variant-numeric: tabular-nums; }
+.offer-card li b { color: var(--ink); font-weight: 650; }

@@ -3,7 +3,7 @@ import { ArrowRight, Mail } from 'lucide-react'
 import { useReveal } from '../lib/hooks'
 
 const FAQ = [
-  { q: 'What do I get?', a: 'A handheld RipeVision inspection unit (camera plus ethylene sensor) and our software, which runs locally on a computer at your site. The software holds the ripeness detection models and shows every scanned crate on a dashboard.' },
+  { q: 'What do I get?', a: 'A two-part hardware kit and our software. The handheld scanner (camera plus ethylene sensor) takes a photo at the press of a button and sends the reading over ESP-NOW to a small receiver plugged into your laptop. Our software runs locally on that laptop. The software holds the ripeness detection models and shows every scanned crate on a dashboard.' },
   { q: 'Which fruits does it work with?', a: 'Bananas, papayas and tomatoes. Each fruit has its own model trained on its ripening stages.' },
   { q: 'Does it need the internet or a cloud account?', a: 'No. The software runs on your own computer, so it works on a dock with no connection and your inspection data stays on your premises.' },
   { q: 'Does it replace our quality team?', a: 'No. It gives your team a fast, repeatable reading of every crate and flags the ones that need a closer look. People stay responsible for the final decision.' },
