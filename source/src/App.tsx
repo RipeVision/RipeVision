@@ -6,6 +6,7 @@ import { Interviews } from './sections/Interviews'
 import { Proof, Advisors } from './sections/Proof'
 import { Market } from './sections/Business'
 import { HowItWorks, Customers, Pilot, Team, Research } from './sections/Product'
+import { Network } from './sections/Network'
 import { Faq, Contact, Footer } from './sections/End'
 
 export default function App() {
@@ -21,6 +22,7 @@ export default function App() {
         <Proof />
         <Market />
         <Customers />
+        <Network />
         <Pilot />
         <Team />
         <Origin />
