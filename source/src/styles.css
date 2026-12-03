@@ -657,3 +657,13 @@ main > .section:nth-of-type(even) { background: var(--bg); }
 #market .cost-ours .mono { color: var(--yellow); }
 #market .display em { color: var(--yellow); }
 .lead-form textarea { font-family: inherit; resize: vertical; }
+
+/* research stats: three coloured cards */
+.research-stats > div { border: 0; color: rgba(243, 241, 232, 0.82); }
+.research-stats > div:nth-child(1) { background: var(--forest); }
+.research-stats > div:nth-child(1) b { color: var(--yellow); }
+.research-stats > div:nth-child(2) { background: #2E7D4F; }
+.research-stats > div:nth-child(2) b { color: #fff; }
+.research-stats > div:nth-child(3) { background: var(--yellow); color: rgba(18, 26, 21, 0.78); }
+.research-stats > div:nth-child(3) b { color: var(--ink); }
+.research-stats b { font-variant-numeric: tabular-nums; }

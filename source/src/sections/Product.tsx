@@ -4,6 +4,7 @@ import { useReveal } from '../lib/hooks'
 import { ROWS, COUNT } from '../data/survey-data'
 import { tokenizeMulti } from '../lib/survey'
 import { Survey } from './Survey'
+import { CountUp } from '../components/CountUp'
 
 /* ------------------------------------------------------------------
    Media slots. Drop the files into /img and set the paths here:
@@ -223,9 +224,9 @@ export function Research() {
     const banana = col(4).filter((v) => tokenizeMulti(v).includes('Bananas')).length
     const premium = col(9).filter((v) => v.startsWith('Yes')).length
     return [
-      { n: pct(fast) + '%', p: 'have thrown away fruit that ripened faster than expected' },
-      { n: pct(banana) + '%', p: 'say bananas are the fruit they misjudge most' },
-      { n: pct(premium) + '%', p: 'would pay 5–10% more for fruit with a predictable ripening window' },
+      { n: pct(fast), p: 'have thrown away fruit that ripened faster than expected' },
+      { n: pct(banana), p: 'say bananas are the fruit they misjudge most' },
+      { n: pct(premium), p: 'would pay 5–10% more for fruit with a predictable ripening window' },
     ]
   }, [])
   return (
@@ -241,7 +242,7 @@ export function Research() {
           <div className="research-stats">
             {stats.map((s, i) => (
               <div key={i} data-reveal style={{ ['--d' as string]: i * 0.08 + 's' }}>
-                <b>{s.n}</b>
+                <b><CountUp to={s.n} suffix="%" /></b>
                 <p>{s.p}</p>
               </div>
             ))}

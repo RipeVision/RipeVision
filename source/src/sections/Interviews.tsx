@@ -130,7 +130,6 @@ export function Interviews() {
   const [gl] = useState(() => webglAvailable())
   const [now, setNow] = useState<Clip | null>(null)
   const [isPlaying, setIsPlaying] = useState(false)
-  const [showAll, setShowAll] = useState(false)
 
   useEffect(() => {
     if (!gl || !canvasRef.current) return
@@ -189,7 +188,7 @@ export function Interviews() {
           </div>
 
           <div className="iv-clips">
-            {GROUPS.slice(0, showAll ? GROUPS.length : 1).map((g, gi) => (
+            {GROUPS.map((g, gi) => (
               <div className="clip-group" key={g.title} data-reveal style={{ ['--d' as string]: gi * 0.08 + 's' }}>
                 <div className="cg-head">
                   <span className="mono">{g.sub}</span>
@@ -198,9 +197,6 @@ export function Interviews() {
                 {g.clips.map((c) => <AudioClip clip={c} key={c.file} onPlay={setNow} />)}
               </div>
             ))}
-            {!showAll && (
-              <button type="button" className="btn btn-ghost" onClick={() => setShowAll(true)}>Show all 11 recordings</button>
-            )}
           </div>
         </div>
       </div>
