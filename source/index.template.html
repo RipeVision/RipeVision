@@ -12,8 +12,73 @@
     <meta property="og:description" content="AI + ethylene sensing to flag fruit crates before they spoil. Survey findings, interviews and the working prototype." />
     <meta property="og:url" content="https://ripevision.co" />
     <link rel="stylesheet" href="assets/app.css?v=__V__" />
+    <style>
+      /* Boot skeleton: inline so it paints before any CSS/JS downloads. */
+      #boot { position: fixed; inset: 0; z-index: 9999; background: #DCE6D3; overflow: hidden; transition: opacity .6s cubic-bezier(.22,1,.36,1), visibility 0s linear .6s; font-family: system-ui, sans-serif; }
+      #boot.done { opacity: 0; visibility: hidden; pointer-events: none; }
+      #boot .sk { position: absolute; border-radius: 12px; background: rgba(18,26,21,.08); overflow: hidden; }
+      #boot .sk::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); animation: boot-shine 1.4s ease-in-out infinite; }
+      #boot .pill { border-radius: 999px; }
+      #boot .round { border-radius: 50%; }
+      #boot .dark { background: rgba(18,26,21,.85); }
+      #boot .dark::after { background: linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent); }
+      #boot .floor { position: absolute; left: -10%; right: -10%; bottom: -55vh; height: 90vh; border-radius: 50%; background: #CCDABF; }
+      #boot .fig { position: absolute; left: 50%; right: 4vw; top: 22vh; bottom: 10vh; }
+      #boot .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(18,26,21,.08); }
+      #boot .bar i { display: block; height: 100%; width: 40%; background: #2E7D4F; animation: boot-bar 1.6s cubic-bezier(.65,0,.35,1) infinite; }
+      @keyframes boot-shine { to { transform: translateX(100%); } }
+      @keyframes boot-bar { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
+      @media (max-width: 860px) {
+        #boot .nav-links, #boot .copy-w { display: none; }
+        #boot .fig { left: 8vw; right: 8vw; top: 13vh; bottom: 52vh; transform: scale(.62); transform-origin: 50% 0; }
+        #boot .copy { left: 20px !important; right: 20px; top: auto !important; bottom: 6vh; }
+      }
+      @media (prefers-reduced-motion: reduce) { #boot .sk::after, #boot .bar i { animation: none; } }
+    </style>
   </head>
   <body>
+    <div id="boot" aria-hidden="true">
+      <div class="floor"></div>
+      <!-- nav -->
+      <div class="sk round" style="left:5vw;top:20px;width:30px;height:30px"></div>
+      <div class="sk" style="left:calc(5vw + 40px);top:27px;width:92px;height:16px"></div>
+      <div class="sk pill nav-links" style="left:50%;top:16px;width:480px;height:40px;transform:translateX(-50%)"></div>
+      <div class="sk pill" style="right:5vw;top:16px;width:118px;height:40px;background:rgba(226,185,59,.55)"></div>
+      <!-- headline column -->
+      <div class="copy" style="position:absolute;left:5vw;top:24vh;width:min(560px,44vw)">
+        <div class="sk pill" style="position:relative;width:290px;max-width:80%;height:30px"></div>
+        <div class="sk" style="position:relative;margin-top:26px;width:100%;height:clamp(36px,5vw,66px)"></div>
+        <div class="sk" style="position:relative;margin-top:12px;width:62%;height:clamp(36px,5vw,66px)"></div>
+        <div class="sk" style="position:relative;margin-top:12px;width:84%;height:clamp(36px,5vw,66px);background:rgba(46,125,79,.2)"></div>
+        <div class="sk copy-w" style="position:relative;margin-top:28px;width:92%;height:14px"></div>
+        <div class="sk copy-w" style="position:relative;margin-top:10px;width:86%;height:14px"></div>
+        <div class="sk copy-w" style="position:relative;margin-top:10px;width:58%;height:14px"></div>
+        <div style="display:flex;gap:10px;margin-top:30px">
+          <div class="sk pill dark" style="position:relative;width:190px;height:48px"></div>
+          <div class="sk pill" style="position:relative;width:156px;height:48px;background:rgba(255,255,255,.6)"></div>
+        </div>
+      </div>
+      <!-- figure + crate silhouettes -->
+      <div class="fig">
+        <div class="sk round" style="left:16%;top:0;width:min(10vh,90px);height:min(10vh,90px)"></div>
+        <div class="sk" style="left:calc(16% - 3vh);top:12vh;width:min(18vh,150px);height:30vh;border-radius:40px"></div>
+        <div class="sk" style="left:calc(16% + 9vh);top:20vh;width:22vh;height:5vh;border-radius:30px"></div>
+        <div class="sk" style="left:calc(16% - 1vh);top:41vh;width:min(14vh,120px);height:24vh;border-radius:20px"></div>
+        <div class="sk" style="right:2%;top:30vh;width:min(26vw,320px);height:13vh;border-radius:10px"></div>
+        <div class="sk" style="right:0;top:43vh;width:min(32vw,380px);height:2.4vh;border-radius:6px;background:rgba(255,255,255,.6)"></div>
+      </div>
+      <div class="bar"><i></i></div>
+    </div>
+    <script>
+      // The app calls this once the hero is ready; a fallback keeps a slow device from waiting forever.
+      window.__rvBootDone = function () {
+        var b = document.getElementById('boot');
+        if (!b || b.classList.contains('done')) return;
+        b.classList.add('done');
+        setTimeout(function () { b.remove(); }, 700);
+      };
+      setTimeout(window.__rvBootDone, 12000);
+    </script>
     <div id="root"></div>
     <noscript>RipeVision needs JavaScript to show its 3D walkthrough.</noscript>
     <!-- Classic (non-module) script on purpose: it also runs when index.html is opened straight from disk. -->

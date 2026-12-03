@@ -11,6 +11,8 @@ const STEPS = [
   { k: 'Read', p: 'Each bunch gets a ripeness stage. Outliers get flagged.', w: [0.48, 0.52, 0.66, 0.72] },
 ]
 
+const bootDone = () => (window as unknown as { __rvBootDone?: () => void }).__rvBootDone?.()
+
 export const SECTIONS = [
   { href: '#problem', icon: TriangleAlert, h: 'The problem', p: 'Why so much fruit is lost' },
   { href: '#fruits', icon: Apple, h: 'What we detect', p: 'Banana, papaya, tomato' },
@@ -45,7 +47,8 @@ export function Hero() {
         const span = r.height - window.innerHeight
         s.snap(span > 0 ? Math.max(0, Math.min(1, -r.top / span)) : 0)
       }
-      requestAnimationFrame(() => setReady(true))
+      // wait two frames so the first rendered frame is on screen before the skeleton fades
+      requestAnimationFrame(() => requestAnimationFrame(() => { setReady(true); bootDone() }))
     })
     return () => {
       disposed = true
@@ -83,6 +86,8 @@ export function Hero() {
       scr.style.pointerEvents = o > 0.6 ? 'auto' : 'none'
     }
   })
+
+  useEffect(() => { if (!gl) bootDone() }, [gl])
 
   if (!gl) return <StaticHero />
 
