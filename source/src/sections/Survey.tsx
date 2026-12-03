@@ -200,9 +200,10 @@ function SurveyScene({ chapters }: { chapters: Chapter[] }) {
   )
 }
 
-export function Survey() {
+export function Survey({ bare = false }: { bare?: boolean }) {
   const chapters = useMemo(buildChapters, [])
   const ref = useReveal<HTMLDivElement>()
+  if (bare) return <div id="survey"><SurveyScene chapters={chapters} /></div>
   return (
     <div id="survey">
       <section className="section survey-intro">

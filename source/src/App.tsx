@@ -1,11 +1,11 @@
 import { Nav } from './components/Nav'
 import { Hero } from './sections/Hero'
-import { Problem, Origin, Why } from './sections/Story'
-import { Survey } from './sections/Survey'
+import { Problem, Origin } from './sections/Story'
 import { Fruits } from './sections/Fruits'
 import { Interviews } from './sections/Interviews'
 import { Proof, Advisors } from './sections/Proof'
-import { Solution, Market, Roadmap, Status } from './sections/Business'
+import { Market } from './sections/Business'
+import { HowItWorks, Customers, Pilot, Team, Research } from './sections/Product'
 import { Faq, Contact, Footer } from './sections/End'
 
 export default function App() {
@@ -16,17 +16,17 @@ export default function App() {
       <main>
         <Hero />
         <Problem />
-        <Origin />
-        <Why />
+        <HowItWorks />
         <Fruits />
-        <Survey />
-        <Interviews />
         <Proof />
-        <Advisors />
-        <Solution />
         <Market />
-        <Roadmap />
-        <Status />
+        <Customers />
+        <Pilot />
+        <Team />
+        <Origin />
+        <Advisors />
+        <Research />
+        <Interviews />
         <Faq />
         <Contact />
       </main>

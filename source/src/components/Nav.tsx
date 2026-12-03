@@ -2,11 +2,11 @@ import { useEffect, useState } from 'react'
 import { Logo } from '../sections/End'
 
 const LINKS = [
-  ['#problem', 'Problem'],
+  ['#how-it-works', 'How it works'],
   ['#fruits', 'Fruits'],
-  ['#survey', 'Research'],
-  ['#interviews', 'Interviews'],
-  ['#prototype', 'Prototype'],
+  ['#customers', 'Who it’s for'],
+  ['#pilot', 'Pilot'],
+  ['#team', 'Team'],
   ['#faq', 'FAQ'],
 ] as const
 
@@ -46,7 +46,7 @@ export function Nav() {
             <a key={h} href={h} className={active === h ? 'active' : ''}>{l}</a>
           ))}
         </nav>
-        <a className="btn btn-primary nav-cta" href="#contact">Get in touch</a>
+        <a className="btn btn-primary nav-cta" href="#contact">Book a pilot</a>
       </header>
     </>
   )

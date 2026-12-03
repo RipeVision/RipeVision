@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowRight, Apple, AudioLines, BarChart3, CheckCircle2, Cpu, Mail, TriangleAlert } from 'lucide-react'
+import { ArrowDown, ArrowRight, Apple, CheckCircle2, Cpu, Mail, Ship, TriangleAlert, Users } from 'lucide-react'
 import { useSectionProgress } from '../lib/hooks'
 import { webglAvailable, windowed, smooth } from '../three/engine'
 import type { ScannerHandle } from '../three/scanner'
@@ -14,12 +14,12 @@ const STEPS = [
 const bootDone = () => (window as unknown as { __rvBootDone?: () => void }).__rvBootDone?.()
 
 export const SECTIONS = [
-  { href: '#problem', icon: TriangleAlert, h: 'The problem', p: 'Why so much fruit is lost' },
+  { href: '#problem', icon: TriangleAlert, h: 'The problem', p: 'Why shipments are lost' },
+  { href: '#how-it-works', icon: Cpu, h: 'How it works', p: 'Hardware + local software' },
   { href: '#fruits', icon: Apple, h: 'What we detect', p: 'Banana, papaya, tomato' },
-  { href: '#survey', icon: BarChart3, h: 'Our research', p: '58 people, in 3D' },
-  { href: '#interviews', icon: AudioLines, h: 'Interviews', p: 'Voices from the chain' },
-  { href: '#prototype', icon: Cpu, h: 'The prototype', p: 'Real model output' },
-  { href: '#contact', icon: Mail, h: 'Get in touch', p: 'Help us test it' },
+  { href: '#customers', icon: Ship, h: 'Who it’s for', p: 'Importers and exporters' },
+  { href: '#team', icon: Users, h: 'The team', p: 'Who is behind it' },
+  { href: '#contact', icon: Mail, h: 'Book a pilot', p: 'Try it on your shipments' },
 ]
 
 export function Hero() {
@@ -123,15 +123,15 @@ export function Hero() {
 function Intro() {
   return (
     <>
-      <p className="kicker"><span className="dot" /> AI ripeness detection · working prototype</p>
+      <p className="kicker"><span className="dot" /> For banana, tomato &amp; papaya importers and exporters</p>
       <h1 className="hero-title">Know when fruit is ripe. <span>Before it spoils.</span></h1>
       <p className="hero-lede">
-        Point RipeVision at a crate. A camera and an ethylene sensor read the fruit and flag what
-        needs attention, for bananas, papayas and tomatoes.
+        Point RipeVision at a crate. A camera and an ethylene sensor read the fruit, and crates that
+        are ripening too fast are flagged before they cost you a shipment.
       </p>
       <div className="hero-ctas">
-        <a className="btn btn-primary" href="#how">See how it works <ArrowDown size={18} /></a>
-        <a className="btn btn-ghost" href="#fruits">What we detect</a>
+        <a className="btn btn-primary" href="#contact">Book a pilot <ArrowRight size={18} /></a>
+        <a className="btn btn-ghost" href="#how">See how it works <ArrowDown size={18} /></a>
       </div>
       <p className="scroll-cue" aria-hidden="true"><span /> Scroll to scan</p>
     </>

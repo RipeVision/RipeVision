@@ -1,11 +1,14 @@
-import { useState } from 'react'
+import { useState, type FormEvent } from 'react'
+import { ArrowRight, Mail } from 'lucide-react'
 import { useReveal } from '../lib/hooks'
 
 const FAQ = [
-  { q: 'What does RipeVision inspect?', a: 'Bananas, papayas and tomatoes. Each fruit has its own ripeness model that reads camera images, and an ethylene sensor adds a second signal from the box.' },
-  { q: 'Does it replace quality teams?', a: 'No. The goal is repeatable information and flags on boxes that may need attention. People remain responsible for inspection, handling and final decisions.' },
-  { q: 'What happens when a box is flagged?', a: 'Staff can review ripeness outliers and elevated readings, then take appropriate steps under their own operating procedures.' },
-  { q: 'Is RipeVision commercially deployed?', a: 'No. RipeVision is a research project and working prototype, not a commercial product. The survey figures on this page are descriptive summaries of 58 responses — not proof of product performance or a market estimate. Commercial claims will follow representative validation testing.' },
+  { q: 'What do I get?', a: 'A handheld RipeVision inspection unit (camera plus ethylene sensor) and our software, which runs locally on a computer at your site. The software holds the ripeness detection models and shows every scanned crate on a dashboard.' },
+  { q: 'Which fruits does it work with?', a: 'Bananas, papayas and tomatoes. Each fruit has its own model trained on its ripening stages.' },
+  { q: 'Does it need the internet or a cloud account?', a: 'No. The software runs on your own computer, so it works on a dock with no connection and your inspection data stays on your premises.' },
+  { q: 'Does it replace our quality team?', a: 'No. It gives your team a fast, repeatable reading of every crate and flags the ones that need a closer look. People stay responsible for the final decision.' },
+  { q: 'How much does it cost?', a: 'Pricing depends on how many inspection points you need and your volumes. Book a pilot and we will put together a quote for your operation.' },
+  { q: 'Is RipeVision available now?', a: 'We are running pilots with a small number of importers and exporters. Get in touch to be one of them.' },
 ]
 
 export function Faq() {
@@ -34,31 +37,74 @@ export function Faq() {
   )
 }
 
+const EMAIL = 'ripevision.tkhp@gmail.com'
+
 export function Contact() {
   const ref = useReveal<HTMLDivElement>()
+  const [sent, setSent] = useState(false)
+  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const f = new FormData(e.currentTarget)
+    const v = (k: string) => String(f.get(k) || '').trim()
+    const body = [
+      `Name: ${v('name')}`,
+      `Company: ${v('company')}`,
+      `Role: ${v('role')}`,
+      `Fruit: ${f.getAll('fruit').join(', ') || '-'}`,
+      `Crates per week: ${v('volume') || '-'}`,
+      '',
+      v('message'),
+    ].join('\n')
+    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('RipeVision pilot request — ' + (v('company') || v('name')))}&body=${encodeURIComponent(body)}`
+    setSent(true)
+  }
   return (
     <section className="section contact" id="contact">
-      <div className="contact-glow" aria-hidden="true" />
-      <div className="wrap" ref={ref}>
-        <span className="eyebrow" data-reveal>Next step</span>
-        <h2 className="display contact-h" data-reveal>We&rsquo;d like your view <em>before we test further.</em></h2>
-        <p className="lede" data-reveal>
-          If you&rsquo;re part of the fruit supply chain — import, export, ripening, warehousing or
-          quality — tell us what a flagged box should actually change for you, whether a field
-          evaluation on a real receiving line would be meaningful, or which questions the research
-          should answer first.
-        </p>
-        <div className="contact-row" data-reveal>
-          <a className="btn btn-primary" href="mailto:ripevision.tkhp@gmail.com?subject=RipeVision%20feedback">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
-            Share feedback
-          </a>
-          <a className="btn btn-ghost" href="mailto:ripevision.tkhp@gmail.com">ripevision.tkhp@gmail.com</a>
-          <a className="btn btn-ghost" href="https://www.instagram.com/_ripevision" target="_blank" rel="noreferrer">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.3" cy="6.7" r="0.6" /></svg>
-            @_ripevision
-          </a>
+      <div className="wrap contact-grid" ref={ref}>
+        <div>
+          <span className="eyebrow" data-reveal>Book a pilot</span>
+          <h2 className="display contact-h" data-reveal>See it on <em>your crates.</em></h2>
+          <p className="lede" data-reveal>
+            Tell us a little about your operation and we will get back to you to plan a pilot at one of
+            your inspection points.
+          </p>
+          <div className="contact-row" data-reveal>
+            <a className="btn btn-ghost" href={`mailto:${EMAIL}`}>
+              <Mail size={18} /> {EMAIL}
+            </a>
+            <a className="btn btn-ghost" href="https://www.instagram.com/_ripevision" target="_blank" rel="noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.3" cy="6.7" r="0.6" /></svg>
+              @_ripevision
+            </a>
+          </div>
         </div>
+        <form className="lead-form" onSubmit={onSubmit} data-reveal>
+          <div className="row2">
+            <label>Name<input name="name" required autoComplete="name" /></label>
+            <label>Company<input name="company" required autoComplete="organization" /></label>
+          </div>
+          <div className="row2">
+            <label>Role
+              <select name="role" defaultValue="">
+                <option value="" disabled>Choose one</option>
+                <option>Importer</option>
+                <option>Exporter</option>
+                <option>Import and export</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label>Crates per week<input name="volume" inputMode="numeric" placeholder="e.g. 2,000" /></label>
+          </div>
+          <fieldset>
+            <legend>Fruit</legend>
+            {['Bananas', 'Papayas', 'Tomatoes'].map((x) => (
+              <label className="check" key={x}><input type="checkbox" name="fruit" value={x} /> {x}</label>
+            ))}
+          </fieldset>
+          <label>Message<textarea name="message" rows={3} placeholder="Anything we should know about your operation" /></label>
+          <button className="btn btn-primary" type="submit">Request a pilot <ArrowRight size={18} /></button>
+          <p className="form-note" role="status">{sent ? 'Your email app should open with your details filled in. Just press send.' : 'Opens your email app with these details filled in.'}</p>
+        </form>
       </div>
     </section>
   )
@@ -69,7 +115,7 @@ export function Footer() {
     <footer className="footer">
       <div className="wrap footer-in">
         <span className="brand"><Logo /><span>Ripe<b>Vision</b></span></span>
-        <span className="mono muted">Detect. Decide. Act.</span>
+        <span className="mono muted">Ripeness detection for importers and exporters</span>
         <span className="muted">© {new Date().getFullYear()} RipeVision · Research &amp; field insights</span>
       </div>
       <p className="wrap credits">

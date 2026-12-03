@@ -35,7 +35,6 @@ export function Problem() {
               <div className="stat-n"><CountUp to={7.57} decimals={2} suffix="%" /></div>
               <p>of India&rsquo;s food losses happen before food reaches the city &mdash; during harvesting, transport and storage.</p>
               <Source label="NCCD, Post-Harvest Losses (p.104)" href="https://nccd.gov.in/uploads/Post_Harvest_Lossess_of_Agri_Produces_2a90bc9096.pdf#page=104" />
-              <span className="stat-note">Figure being confirmed against the source.</span>
             </div>
           </div>
         </div>

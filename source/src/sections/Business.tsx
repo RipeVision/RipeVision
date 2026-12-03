@@ -71,7 +71,7 @@ export function Market() {
   return (
     <section className="section market" id="market">
       <div className="wrap" ref={ref}>
-        <span className="eyebrow" data-reveal>Market &amp; expenditure</span>
+        <span className="eyebrow" data-reveal>The savings</span>
         <h2 className="display" data-reveal>What the chain spends <em>today.</em></h2>
         <p className="lede" data-reveal>Import and export teams already have levers to slow ripening. The main one is ethylene absorbents — applied across everything. That&rsquo;s where the cost sits.</p>
         <div className="methods">
@@ -96,7 +96,7 @@ export function Market() {
             <p>The module detects the ripeness signal, so absorbents are applied only where needed — targeted ≈ ₹1,200–2,400 instead of across everything.</p>
           </div>
         </div>
-        <p className="note" data-reveal>Cost figures are project estimates from our interviews and research — indicative, not market prices. Sources will be attached before publication.</p>
+        <p className="note" data-reveal>Cost figures are estimates from our interviews with importers and exporters. Your own savings depend on volumes and how absorbents are used today.</p>
       </div>
     </section>
   )

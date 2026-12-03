@@ -57,8 +57,6 @@ export function Proof() {
 
 const ADVISORS = [
   { name: 'Gautam Choudhary', role: 'PhD, Technological Biology (UCLA) · Chair, VIS International Conference', type: 'Field feedback', quote: 'A real-world problem, and a strong core idea — the same principle could extend to other climacteric fruits. The hard part will be cost, logistics and operations. Excited to see where this goes.' },
-  { name: 'Aman Gupta', role: 'CEO · boAt', type: 'Industry interest', quote: 'Lovely to hear from you. I’d be happy to understand more — I’ll be in touch shortly.' },
-  { name: 'Jesh Krishnamurthy', role: 'CEO · AniBrain', type: 'Industry interest', quote: 'Congratulations on getting this far. I’d be happy to learn more about what you’ve built.' },
   { name: 'Noor Khokhar', role: 'Founder · PyResearch', type: 'Hands-on guidance', quote: 'Walked the team through wiring the detection model into the physical prototype — shared a ripeness-detection walkthrough and ESP32 hardware resources.' },
 ]
 
@@ -89,13 +87,12 @@ export function Advisors() {
         <span className="eyebrow" data-reveal>Conversations shaping RipeVision</span>
         <h2 className="display" data-reveal>Guidance from people <em>who&rsquo;ve been there.</em></h2>
         <p className="lede" data-reveal>
-          Rigorous feedback on the core idea, hands-on help wiring the model into the prototype, and
-          genuine interest from people across the industry.
+          Rigorous feedback on the core idea, and hands-on help wiring the model into the prototype.
         </p>
         <div className="advisor-grid">
           {ADVISORS.map((a, i) => <AdvisorCard a={a} i={i} key={a.name} />)}
         </div>
-        <p className="note" data-reveal>These are conversations, not endorsements, partnerships or investment. Names and quotes are shown with each person&rsquo;s permission.</p>
+        <p className="note" data-reveal>Shared with each person&rsquo;s permission.</p>
       </div>
     </section>
   )
