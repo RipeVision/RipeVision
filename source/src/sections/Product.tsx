@@ -161,7 +161,7 @@ export function Pilot() {
               We are looking for a small number of importers and exporters to run RipeVision alongside
               their existing quality checks. Pricing depends on your volume and number of inspection points.
             </p>
-            <a className="btn btn-primary" href="#contact">Book a pilot <ArrowRight size={18} /></a>
+            <div className="pilot-ctas"><a className="btn btn-primary" href="#contact">Book a pilot <ArrowRight size={18} /></a><a className="btn btn-ghost on-dark" href="#get-started">How setup works</a></div>
           </div>
           <ul className="pilot-list">
             {PILOT.map(({ icon: Icon, h, p }) => (

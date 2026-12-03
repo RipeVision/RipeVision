@@ -3,10 +3,10 @@ import { CountUp } from '../components/CountUp'
 import { useReveal } from '../lib/hooks'
 
 const MOVES = [
-  { n: '01', h: 'Detect first', p: 'Computer vision reads each bunch’s skin colour and classifies it as unripe, semi-ripe, ripe or overripe — surfacing the ones that don’t match the rest of the batch.', k: 'Vision' },
-  { n: '02', h: 'Target the crates', p: 'Ripeness varies box to box, so a shipment can be sorted by stage and the crates most likely to spoil brought forward for review — instead of every crate handled the same.', k: 'Sort' },
-  { n: '03', h: 'Intervene smarter', p: 'Temperature, humidity and gas readings add environmental context, so ethylene absorbents go only where conditions say they’re needed.', k: 'Sense' },
-  { n: '04', h: 'Blanket → targeted', p: 'The system that detects the difference can flag it — a structured reading a quality team can act on, with the final decision kept with trained staff.', k: 'Act' },
+  { n: '01', h: 'Get in touch', p: 'Fill in the pilot form or email us. Tell us which fruit you handle and where you inspect, and we will plan the setup with you.', k: 'Contact' },
+  { n: '02', h: 'Software and hardware, sent to you', p: 'We send you a link to download the RipeVision software, and ship the two-part hardware kit to your address.', k: 'Delivery' },
+  { n: '03', h: 'Power up and plug in', p: 'Turn on both ESP32 units: the handheld camera scanner and the receiver. Connect the receiver to your laptop with the white cable.', k: 'Setup' },
+  { n: '04', h: 'Connect and start scanning', p: 'Open the RipeVision software, click “Connections for ESP 32” and check that the scanner shows as connected. Then point, press and read.', k: 'Go live' },
 ]
 
 /** Cards pin and stack in 3D: each one tilts back and dims as the next slides over it. */
@@ -35,11 +35,11 @@ export function Solution() {
     return () => { window.removeEventListener('scroll', on); cancelAnimationFrame(raf) }
   }, [])
   return (
-    <section className="section solution" id="solution">
+    <section className="section solution" id="get-started">
       <div className="wrap" ref={ref}>
-        <span className="eyebrow" data-reveal>Our solution</span>
-        <h2 className="display" data-reveal>Detect first. <em>Intervene smarter.</em></h2>
-        <p className="lede" data-reveal>RipeVision moves a shipment from blanket treatment to targeted decisions — in four moves.</p>
+        <span className="eyebrow" data-reveal>Getting started</span>
+        <h2 className="display" data-reveal>From first email to <em>first scan.</em></h2>
+        <p className="lede" data-reveal>Four steps, and most of them are ours. No IT team or internet setup needed.</p>
       </div>
       <div className="moves" ref={stack}>
         {MOVES.map((m, i) => (
