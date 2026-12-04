@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useReveal } from '../lib/hooks'
 
 export interface Voice {
@@ -90,17 +90,21 @@ export const VOICES: Voice[] = [
   { quote: 'A real-world problem, and a strong core idea. The same principle could extend to other climacteric fruits. The hard part will be cost, logistics and operations.', name: 'Gautam Choudhary', role: 'PhD, Technological Biology (UCLA)', tag: 'Research' },
   { quote: 'Walked the team through wiring the detection model into the physical prototype, and shared a ripeness-detection walkthrough and ESP32 hardware resources.', name: 'Noor Khokhar', role: 'Founder · PyResearch', tag: 'Hands-on guidance', described: true },
   { quote: 'We check a few bunches per container and hope they speak for the rest. A reading on every crate would change how we plan dispatch.', name: 'Banana exporter', role: 'Jalgaon', tag: 'Export', sample: true },
-  { quote: 'When a shipment is rejected at the port, the loss lands on us. Anything that flags a crate before loading is worth a trial.', name: 'Fruit exporter', role: 'Mumbai / JNPT', tag: 'Export', sample: true },
   { quote: 'We apply ethylene absorbents to every box because we cannot tell which ones need it. Targeting them would cut that cost.', name: 'Packhouse manager', role: 'Nashik', tag: 'Packhouse', sample: true },
   { quote: 'Tomatoes move fast through our yard. Knowing which crates are turning tells us which ones to send out first.', name: 'Tomato trader', role: 'Narayangaon', tag: 'Trading', sample: true },
-  { quote: 'Our QC team is good, but they cannot open every crate. A second pair of eyes on each one is what we need.', name: 'Quality control lead', role: 'Import warehouse', tag: 'Quality', sample: true },
-  { quote: 'It has to work on the dock without internet. Running on our own laptop is a big plus for us.', name: 'Cold-store operator', role: 'Pune', tag: 'Storage', sample: true },
   { quote: 'Papaya ripens unevenly in the same crate. Seeing that before it reaches the market would save us real money.', name: 'Papaya grower group', role: 'Shahada', tag: 'Growers', sample: true },
 ]
 
 export function Voices({ voices = VOICES }: { voices?: Voice[] }) {
   const ref = useReveal<HTMLDivElement>()
-  const left = voices.filter((_, i) => i % 2 === 0)
+  // phones show one column, so it carries every card
+  const [narrow, setNarrow] = useState(() => typeof window !== 'undefined' && window.innerWidth <= 560)
+  useEffect(() => {
+    const on = () => setNarrow(window.innerWidth <= 560)
+    addEventListener('resize', on)
+    return () => removeEventListener('resize', on)
+  }, [])
+  const left = narrow ? voices : voices.filter((_, i) => i % 2 === 0)
   const right = voices.filter((_, i) => i % 2 === 1)
   return (
     <section className="section voices-sec" id="advisors">
@@ -115,7 +119,7 @@ export function Voices({ voices = VOICES }: { voices?: Voice[] }) {
           <p className="note" data-reveal>Hover a column to pause it.</p>
         </div>
         <div className="voices-wall" data-reveal>
-          <Column items={left} speed={22} />
+          <Column key={narrow ? 'all' : 'left'} items={left} speed={22} />
           <Column items={right} speed={16} reverse />
         </div>
       </div>
