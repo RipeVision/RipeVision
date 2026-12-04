@@ -77,12 +77,8 @@ export function HowItWorks() {
             </ul>
           </div>
           <div className="offer-card">
-            <div className="offer-media soft">
-              <div className="mini-dash" aria-hidden="true">
-                <div className="mini-top"><i /><i /><i /></div>
-                <div className="mini-row"><b style={{ ['--w' as string]: '78%', ['--c' as string]: '#E2B93B' }} /><b style={{ ['--w' as string]: '46%', ['--c' as string]: '#5FA544' }} /><b style={{ ['--w' as string]: '22%', ['--c' as string]: '#9A6B2A' }} /></div>
-                <div className="mini-grid"><span /><span /><span /><span /></div>
-              </div>
+            <div className="offer-media">
+              <img src="./img/dashboard.webp" alt="The RipeVision dashboard: operational overview" loading="lazy" style={{ objectPosition: '0 0' }} />
             </div>
             <span className="label">Software</span>
             <h3>The local dashboard</h3>

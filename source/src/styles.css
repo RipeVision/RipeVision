@@ -713,3 +713,6 @@ main > .section:nth-of-type(even) { background: var(--bg); }
 .form-note.is-error { color: #F2B49A; }
 .form-note a { text-decoration: underline; text-underline-offset: 2px; }
 .lead-form { position: relative; }
+.shots--wide { grid-template-columns: 1fr; margin-top: 24px; }
+.shots--wide + .shots { margin-top: 20px; grid-template-columns: 0.72fr 1.28fr; align-items: start; }
+@media (max-width: 900px) { .shots--wide + .shots { grid-template-columns: 1fr; } }

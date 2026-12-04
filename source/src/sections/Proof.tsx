@@ -30,8 +30,8 @@ export function Proof() {
         <span className="eyebrow" data-reveal>What the prototype shows</span>
         <h2 className="display" data-reveal>Real output, <em>on screen.</em></h2>
         <p className="lede" data-reveal>
-          Two unretouched frames from the working prototype: the vision model&rsquo;s own ripeness
-          read of a bunch, and the app&rsquo;s analytics. No mockups, no staged shots.
+          Unretouched screens from the working prototype: the overview your QC team sees, the vision
+          model&rsquo;s own read of real crates, and the inspection analytics. No mockups.
         </p>
         <div className="spec" data-reveal>
           {SPEC.map((s) => (
@@ -42,12 +42,17 @@ export function Proof() {
             </div>
           ))}
         </div>
-        <div className="shots">
-          <TiltShot src="./img/model-detection.jpg" alt="Vision model output: banana bunches with ripeness-stage bounding boxes" w={865} h={502} title="detector · live frame">
-            <b>Detection</b> — the model reads a bunch and boxes each ripeness stage (unripe / semi-ripe / ripe / overripe), surfacing bunches that don&rsquo;t match the rest.
+        <div className="shots shots--wide">
+          <TiltShot src="./img/dashboard.webp" alt="RipeVision operational overview: export readiness score, scans, average shelf life, at-risk batches and per-fruit status for banana, tomato and papaya" w={1832} h={1133} title="dashboard · operational overview">
+            <b>Dashboard</b> — an export readiness score for the day, shelf-life estimates, at-risk batches and a status card for each fruit.
           </TiltShot>
-          <TiltShot src="./img/app-analytics-hq.png" alt="Banana ripeness and quality analytics dashboard: KPIs, ripeness trend, colour spectrum and stage share" w={1919} h={958} title="analytics · 30-day view">
-            <b>Analytics</b> — bunches tracked over time: scanned, approved and denied counts, a ripeness-score trend and colour-spectrum composition. Prototype output; readings vary with conditions.
+        </div>
+        <div className="shots">
+          <TiltShot src="./img/detection.webp" alt="Detection output on real crates: bananas labelled ripe, papayas labelled by stage including one rotten, and tomatoes segmented one by one" w={1040} h={1290} title="detector · live frames">
+            <b>Detection</b> — the model outlines every banana bunch, papaya and tomato, gives each a ripeness stage, and calls out the odd one, like the rotten papaya.
+          </TiltShot>
+          <TiltShot src="./img/analytics.webp" alt="Inspection analytics: inspections, approvals, mean ripeness, average ripeness trend, daily colour composition and ripeness stage share" w={1960} h={1222} title="analytics · inspection history">
+            <b>Analytics</b> — every inspection is logged: approvals, mean ripeness, colour composition by day and the share of each ripeness stage. Prototype data.
           </TiltShot>
         </div>
       </div>
