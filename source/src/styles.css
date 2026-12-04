@@ -741,3 +741,5 @@ main > .section:nth-of-type(even) { background: var(--bg); }
 .voice figcaption .avatar { width: 38px; height: 38px; font-size: 13px; }
 .voice figcaption b { display: block; font-size: 14.5px; font-weight: 650; color: var(--ink); }
 .voice figcaption small { display: block; font-size: 12.5px; color: var(--muted); }
+.voice-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.voice-sample { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; background: #FBE6DB; color: #A9471E; }

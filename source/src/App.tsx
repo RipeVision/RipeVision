@@ -3,7 +3,8 @@ import { Hero } from './sections/Hero'
 import { Problem, Origin } from './sections/Story'
 import { Fruits } from './sections/Fruits'
 import { Interviews } from './sections/Interviews'
-import { Proof, Advisors } from './sections/Proof'
+import { Proof } from './sections/Proof'
+import { Voices } from './sections/Voices'
 import { Market, Solution as GetStarted } from './sections/Business'
 import { HowItWorks, Customers, Pilot, Team, Research } from './sections/Product'
 import { Network } from './sections/Network'
@@ -27,7 +28,7 @@ export default function App() {
         <GetStarted />
         <Team />
         <Origin />
-        <Advisors />
+        <Voices />
         <Research />
         <Interviews />
         <Faq />

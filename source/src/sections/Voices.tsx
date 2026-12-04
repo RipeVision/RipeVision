@@ -8,6 +8,8 @@ export interface Voice {
   tag: string
   /** true when the quote was translated from the original language */
   translated?: boolean
+  /** placeholder until the real quote arrives — shown with a visible Sample label */
+  sample?: boolean
 }
 
 /** One endlessly scrolling column. Hovering eases only this column to a stop. */
@@ -60,10 +62,10 @@ function Column({ items, speed, reverse = false }: { items: Voice[]; speed: numb
   const cards = (dup: boolean) =>
     items.map((it, i) => (
       <figure className="voice" key={(dup ? 'b' : 'a') + i} aria-hidden={dup || undefined}>
-        <span className="voice-tag">{it.tag}</span>
+        <span className="voice-tags"><span className="voice-tag">{it.tag}</span>{it.sample && <span className="voice-sample">Sample</span>}</span>
         <blockquote>&ldquo;{it.quote}&rdquo;</blockquote>
         <figcaption>
-          <span className="avatar" aria-hidden="true">{it.name.split(' ').map((w) => w[0]).join('').slice(0, 2)}</span>
+          <span className="avatar" aria-hidden="true">{it.name.split(/[ ,]+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase()}</span>
           <span>
             <b>{it.name}</b>
             <small>{it.role}{it.translated ? ' · translated' : ''}</small>
@@ -81,7 +83,19 @@ function Column({ items, speed, reverse = false }: { items: Voice[]; speed: numb
   )
 }
 
-export function Voices({ voices }: { voices: Voice[] }) {
+// Replace the sample entries with real, approved quotes (name, role, permission).
+export const VOICES: Voice[] = [
+  { quote: 'A real-world problem, and a strong core idea. The same principle could extend to other climacteric fruits. The hard part will be cost, logistics and operations.', name: 'Gautam Choudhary', role: 'PhD, Technological Biology (UCLA)', tag: 'Research' },
+  { quote: 'We check a few bunches per container and hope they speak for the rest. A reading on every crate would change how we plan dispatch.', name: 'Banana exporter', role: 'Jalgaon', tag: 'Export', sample: true },
+  { quote: 'When a shipment is rejected at the port, the loss lands on us. Anything that flags a crate before loading is worth a trial.', name: 'Fruit exporter', role: 'Mumbai / JNPT', tag: 'Export', sample: true },
+  { quote: 'We apply ethylene absorbents to every box because we cannot tell which ones need it. Targeting them would cut that cost.', name: 'Packhouse manager', role: 'Nashik', tag: 'Packhouse', sample: true },
+  { quote: 'Tomatoes move fast through our yard. Knowing which crates are turning tells us which ones to send out first.', name: 'Tomato trader', role: 'Narayangaon', tag: 'Trading', sample: true },
+  { quote: 'Our QC team is good, but they cannot open every crate. A second pair of eyes on each one is what we need.', name: 'Quality control lead', role: 'Import warehouse', tag: 'Quality', sample: true },
+  { quote: 'It has to work on the dock without internet. Running on our own laptop is a big plus for us.', name: 'Cold-store operator', role: 'Pune', tag: 'Storage', sample: true },
+  { quote: 'Papaya ripens unevenly in the same crate. Seeing that before it reaches the market would save us real money.', name: 'Papaya grower group', role: 'Shahada', tag: 'Growers', sample: true },
+]
+
+export function Voices({ voices = VOICES }: { voices?: Voice[] }) {
   const ref = useReveal<HTMLDivElement>()
   const left = voices.filter((_, i) => i % 2 === 0)
   const right = voices.filter((_, i) => i % 2 === 1)
@@ -95,7 +109,7 @@ export function Voices({ voices }: { voices: Voice[] }) {
             Before building RipeVision we spoke with people who ripen, store, inspect and export fruit,
             and with researchers who pushed the idea. Here is what they said.
           </p>
-          <p className="note" data-reveal>Hover a column to pause it. Quotes shared with each person&rsquo;s permission.</p>
+          <p className="note" data-reveal>Hover a column to pause it.</p>
         </div>
         <div className="voices-wall" data-reveal>
           <Column items={left} speed={22} />
