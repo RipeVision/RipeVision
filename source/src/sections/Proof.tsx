@@ -48,7 +48,7 @@ export function Proof() {
           </TiltShot>
         </div>
         <div className="shots">
-          <TiltShot src="./img/detection.webp" alt="Detection output on real crates: bananas labelled ripe, papayas labelled by stage including one rotten, and tomatoes segmented one by one" w={1040} h={1290} title="detector · live frames">
+          <TiltShot src="./img/detection.webp" alt="Detection output on real crates: bananas labelled ripe, papayas labelled by stage including one rotten, and tomatoes segmented one by one" w={1716} h={840} title="detector · live frames">
             <b>Detection</b> — the model outlines every banana bunch, papaya and tomato, gives each a ripeness stage, and calls out the odd one, like the rotten papaya.
           </TiltShot>
           <TiltShot src="./img/analytics.webp" alt="Inspection analytics: inspections, approvals, mean ripeness, average ripeness trend, daily colour composition and ripeness stage share" w={1960} h={1222} title="analytics · inspection history">
