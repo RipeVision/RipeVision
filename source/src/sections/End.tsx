@@ -38,25 +38,56 @@ export function Faq() {
 }
 
 const EMAIL = 'ripevision.tkhp@gmail.com'
+// FormSubmit delivers form posts to this inbox. After activation you can swap the address
+// for the random alias FormSubmit emails you, so the address is not in the page source.
+const FORM_ENDPOINT = `https://formsubmit.co/ajax/${EMAIL}`
+
+type SendState = 'idle' | 'sending' | 'sent' | 'error'
 
 export function Contact() {
   const ref = useReveal<HTMLDivElement>()
-  const [sent, setSent] = useState(false)
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const [state, setState] = useState<SendState>('idle')
+  const [mailto, setMailto] = useState('')
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    const f = new FormData(e.currentTarget)
+    const form = e.currentTarget
+    const f = new FormData(form)
     const v = (k: string) => String(f.get(k) || '').trim()
-    const body = [
-      `Name: ${v('name')}`,
-      `Company: ${v('company')}`,
-      `Role: ${v('role')}`,
-      `Fruit: ${f.getAll('fruit').join(', ') || '-'}`,
-      `Crates per week: ${v('volume') || '-'}`,
-      '',
-      v('message'),
-    ].join('\n')
-    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('RipeVision pilot request — ' + (v('company') || v('name')))}&body=${encodeURIComponent(body)}`
-    setSent(true)
+    if (v('_honey')) return // bot filled the hidden field
+    const fruit = f.getAll('fruit').join(', ') || '-'
+    const subject = 'RipeVision pilot request — ' + (v('company') || v('name'))
+    const body = [`Name: ${v('name')}`, `Email: ${v('email')}`, `Phone: ${v('phone') || '-'}`, `Company: ${v('company')}`, `Role: ${v('role') || '-'}`, `Fruit: ${fruit}`, `Crates per week: ${v('volume') || '-'}`, '', v('message')].join('\n')
+    setMailto(`mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`)
+    setState('sending')
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          Name: v('name'),
+          Email: v('email'),
+          Phone: v('phone') || '-',
+          Company: v('company'),
+          Role: v('role') || '-',
+          Fruit: fruit,
+          'Crates per week': v('volume') || '-',
+          Message: v('message') || '-',
+          _subject: subject,
+          _replyto: v('email'),
+          _template: 'table',
+          _captcha: 'false',
+        }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (res.ok && String(data.success) === 'true') {
+        setState('sent')
+        form.reset()
+      } else {
+        setState('error')
+      }
+    } catch {
+      setState('error')
+    }
   }
   return (
     <section className="section contact" id="contact">
@@ -84,6 +115,11 @@ export function Contact() {
             <label>Company<input name="company" required autoComplete="organization" /></label>
           </div>
           <div className="row2">
+            <label>Work email<input name="email" type="email" required autoComplete="email" /></label>
+            <label>Phone <small>(optional)</small><input name="phone" type="tel" autoComplete="tel" /></label>
+          </div>
+          <input className="hp" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+          <div className="row2">
             <label>Role
               <select name="role" defaultValue="">
                 <option value="" disabled>Choose one</option>
@@ -102,8 +138,14 @@ export function Contact() {
             ))}
           </fieldset>
           <label>Message<textarea name="message" rows={3} placeholder="Anything we should know about your operation" /></label>
-          <button className="btn btn-primary" type="submit">Request a pilot <ArrowRight size={18} /></button>
-          <p className="form-note" role="status">{sent ? 'Your email app should open with your details filled in. Just press send.' : 'Opens your email app with these details filled in.'}</p>
+          <button className="btn btn-primary" type="submit" disabled={state === 'sending'}>
+            {state === 'sending' ? 'Sending…' : 'Request a pilot'} <ArrowRight size={18} />
+          </button>
+          <p className={'form-note is-' + state} role="status" aria-live="polite">
+            {state === 'sent' && <>Thanks, your request is in. We will get back to you soon.</>}
+            {state === 'error' && <>That didn’t go through. Please <a href={mailto}>send it by email instead</a>, or write to {EMAIL}.</>}
+            {(state === 'idle' || state === 'sending') && <>We only use your details to plan the pilot.</>}
+          </p>
         </form>
       </div>
     </section>

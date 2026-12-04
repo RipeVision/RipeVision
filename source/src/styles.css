@@ -706,3 +706,10 @@ main > .section:nth-of-type(even) { background: var(--bg); }
 .pilot-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
 .btn-ghost.on-dark { background: transparent; color: #F3F1E8; border-color: rgba(243, 241, 232, 0.3); }
 .btn-ghost.on-dark:hover { border-color: var(--yellow); color: var(--yellow); }
+.lead-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.lead-form label small { font-weight: 400; color: var(--muted); }
+.lead-form .btn[disabled] { opacity: 0.6; cursor: progress; }
+.form-note.is-sent { color: #8FD19E; font-weight: 600; }
+.form-note.is-error { color: #F2B49A; }
+.form-note a { text-decoration: underline; text-underline-offset: 2px; }
+.lead-form { position: relative; }
