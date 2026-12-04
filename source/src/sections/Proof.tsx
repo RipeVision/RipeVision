@@ -30,8 +30,8 @@ export function Proof() {
         <span className="eyebrow" data-reveal>What the prototype shows</span>
         <h2 className="display" data-reveal>Real output, <em>on screen.</em></h2>
         <p className="lede" data-reveal>
-          Unretouched screens from the working prototype: the overview your QC team sees, the vision
-          model&rsquo;s own read of real crates, and the inspection analytics. No mockups.
+          Unretouched screens from the working prototype: the vision model&rsquo;s own read of real
+          crates, and the inspection analytics. No mockups.
         </p>
         <div className="spec" data-reveal>
           {SPEC.map((s) => (
@@ -41,11 +41,6 @@ export function Proof() {
               <small>{s.d}</small>
             </div>
           ))}
-        </div>
-        <div className="shots shots--wide">
-          <TiltShot src="./img/dashboard.webp" alt="RipeVision operational overview: export readiness score, scans, average shelf life, at-risk batches and per-fruit status for banana, tomato and papaya" w={1832} h={1133} title="dashboard · operational overview">
-            <b>Dashboard</b> — an export readiness score for the day, shelf-life estimates, at-risk batches and a status card for each fruit.
-          </TiltShot>
         </div>
         <div className="shots">
           <TiltShot src="./img/detection.webp" alt="Detection output on real crates: bananas labelled ripe, papayas labelled by stage including one rotten, and tomatoes segmented one by one" w={1716} h={840} title="detector · live frames">
