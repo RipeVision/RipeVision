@@ -10,6 +10,8 @@ export interface Voice {
   translated?: boolean
   /** placeholder until the real quote arrives — shown with a visible Sample label */
   sample?: boolean
+  /** a description of the help given rather than a direct quote (shown without quote marks) */
+  described?: boolean
 }
 
 /** One endlessly scrolling column. Hovering eases only this column to a stop. */
@@ -63,7 +65,7 @@ function Column({ items, speed, reverse = false }: { items: Voice[]; speed: numb
     items.map((it, i) => (
       <figure className="voice" key={(dup ? 'b' : 'a') + i} aria-hidden={dup || undefined}>
         <span className="voice-tags"><span className="voice-tag">{it.tag}</span>{it.sample && <span className="voice-sample">Sample</span>}</span>
-        <blockquote>&ldquo;{it.quote}&rdquo;</blockquote>
+        <blockquote className={it.described ? 'is-described' : undefined}>{it.described ? it.quote : <>&ldquo;{it.quote}&rdquo;</>}</blockquote>
         <figcaption>
           <span className="avatar" aria-hidden="true">{it.name.split(/[ ,]+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase()}</span>
           <span>
@@ -86,6 +88,7 @@ function Column({ items, speed, reverse = false }: { items: Voice[]; speed: numb
 // Replace the sample entries with real, approved quotes (name, role, permission).
 export const VOICES: Voice[] = [
   { quote: 'A real-world problem, and a strong core idea. The same principle could extend to other climacteric fruits. The hard part will be cost, logistics and operations.', name: 'Gautam Choudhary', role: 'PhD, Technological Biology (UCLA)', tag: 'Research' },
+  { quote: 'Walked the team through wiring the detection model into the physical prototype, and shared a ripeness-detection walkthrough and ESP32 hardware resources.', name: 'Noor Khokhar', role: 'Founder · PyResearch', tag: 'Hands-on guidance', described: true },
   { quote: 'We check a few bunches per container and hope they speak for the rest. A reading on every crate would change how we plan dispatch.', name: 'Banana exporter', role: 'Jalgaon', tag: 'Export', sample: true },
   { quote: 'When a shipment is rejected at the port, the loss lands on us. Anything that flags a crate before loading is worth a trial.', name: 'Fruit exporter', role: 'Mumbai / JNPT', tag: 'Export', sample: true },
   { quote: 'We apply ethylene absorbents to every box because we cannot tell which ones need it. Targeting them would cut that cost.', name: 'Packhouse manager', role: 'Nashik', tag: 'Packhouse', sample: true },
