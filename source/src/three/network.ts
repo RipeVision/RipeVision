@@ -1,9 +1,11 @@
 import * as THREE from 'three'
 import { Stage, isMobile } from './engine'
+import { STATES } from './geo-mh'
 
 /* =====================================================================
-   "Where we work": a tilted 3D schematic of Maharashtra with Pune as the
-   hub. Solid arcs = connected today, dashed arcs = being explored.
+   "Where we work": a tilted 3D map of Maharashtra, raised above its
+   neighbouring states, with Pune as the hub. Solid arcs = connected today,
+   dashed arcs = being explored.
    ===================================================================== */
 
 export interface Place {
@@ -16,14 +18,14 @@ export interface Place {
   side?: 'top' | 'right' | 'left' | 'bottom'
 }
 
-// Rough state outline (lon, lat) — schematic, not survey-accurate.
-const OUTLINE: [number, number][] = [
-  [72.7, 20.2], [72.8, 19.6], [72.85, 19.0], [73.0, 18.3], [73.15, 17.6], [73.3, 17.0], [73.5, 16.3], [73.7, 15.8],
-  [74.2, 15.75], [74.4, 16.2], [74.8, 16.55], [75.4, 16.75], [76.0, 17.1], [76.6, 17.3], [77.3, 17.6], [77.5, 18.3],
-  [77.9, 18.9], [78.4, 19.3], [79.2, 19.2], [79.9, 18.7], [80.5, 19.0], [80.7, 19.8], [80.9, 20.6], [80.6, 21.3],
-  [80.2, 21.65], [79.4, 21.6], [78.6, 21.55], [77.8, 21.45], [76.9, 21.5], [76.2, 21.3], [75.4, 21.6], [74.6, 21.95],
-  [74.0, 22.0], [73.7, 21.6], [73.4, 21.0], [73.0, 20.5],
-]
+export interface Region { key: string; name: string; lat: number; lon: number }
+
+const ring = (name: string) => {
+  const st = STATES.find((x) => x.name === name)
+  return st ? st.rings.filter((r) => r.length > 3) : []
+}
+// Maharashtra's largest ring is the mainland outline.
+const OUTLINE = ring('Maharashtra').sort((p, q) => q.length - p.length)[0]
 
 const C_LON = 76.6
 const C_LAT = 18.9
@@ -53,10 +55,11 @@ const ARC_FRAG = /* glsl */ `
 export function createNetwork(
   canvas: HTMLCanvasElement,
   places: Place[],
+  regions: Region[],
   onLabels: (pts: { key: string; x: number; y: number; vis: boolean }[]) => void,
 ) {
   const mobile = isMobile()
-  const stage = new Stage(canvas, { bloom: { strength: 0.75, radius: 0.55, threshold: 0.55 }, fov: 34, exposure: 1.0 })
+  const stage = new Stage(canvas, { bloom: { strength: 0.75, radius: 0.55, threshold: 0.55 }, fov: 34, exposure: 1.0, shadows: true })
   stage.damping = 3
   const { scene, camera } = stage
   scene.background = new THREE.Color('#0F1A14')
@@ -67,25 +70,60 @@ export function createNetwork(
   key.position.set(-4, 8, 6)
   scene.add(key)
 
-  /* ---- state slab ---- */
-  const shape = new THREE.Shape(OUTLINE.map(([lon, lat]) => {
+  /* ---- shadows: key light from the north-west, like a raised paper map ---- */
+  key.castShadow = true
+  key.shadow.mapSize.set(mobile ? 1024 : 2048, mobile ? 1024 : 2048)
+  key.shadow.camera.left = -9
+  key.shadow.camera.right = 9
+  key.shadow.camera.top = 9
+  key.shadow.camera.bottom = -9
+  key.shadow.radius = 6
+  key.shadow.bias = -0.0006
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ opacity: 0.35 }))
+  ground.rotation.x = -Math.PI / 2
+  ground.position.y = -0.3
+  ground.receiveShadow = true
+  scene.add(ground)
+
+  const shapeOf = (pts: [number, number][]) => new THREE.Shape(pts.map(([lon, lat]) => {
     const v = toXZ(lon, lat)
     return new THREE.Vector2(v.x, -v.z)
   }))
-  const slabGeo = new THREE.ExtrudeGeometry(shape, { depth: 0.16, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 3 })
+  const outline = (pts: [number, number][], y: number, color: string, opacity: number) => {
+    const ps = pts.map(([lon, lat]) => toXZ(lon, lat).setY(y))
+    ps.push(ps[0].clone())
+    const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(ps), new THREE.LineBasicMaterial({ color, transparent: true, opacity }))
+    scene.add(l)
+  }
+
+  /* ---- neighbouring states: low, dark, quiet ---- */
+  const nTop = new THREE.MeshStandardMaterial({ color: '#1A2C22', roughness: 0.95 })
+  const nSide = new THREE.MeshStandardMaterial({ color: '#122019', roughness: 0.95 })
+  for (const st of STATES) {
+    if (st.name === 'Maharashtra') continue
+    for (const r of st.rings.filter((q) => q.length > 3)) {
+      const g = new THREE.ExtrudeGeometry(shapeOf(r), { depth: 0.06, bevelEnabled: false })
+      g.rotateX(-Math.PI / 2)
+      const m = new THREE.Mesh(g, [nTop, nSide])
+      m.position.y = -0.3
+      m.receiveShadow = true
+      scene.add(m)
+      outline(r, -0.235, '#4F6E5B', 0.55)
+    }
+  }
+
+  /* ---- Maharashtra: raised slab ---- */
+  const slabGeo = new THREE.ExtrudeGeometry(shapeOf(OUTLINE), { depth: 0.3, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 2 })
   slabGeo.rotateX(-Math.PI / 2)
   const slab = new THREE.Mesh(slabGeo, [
-    new THREE.MeshStandardMaterial({ color: '#1F3B2C', roughness: 0.85 }),
-    new THREE.MeshStandardMaterial({ color: '#142A1F', roughness: 0.9 }),
+    new THREE.MeshStandardMaterial({ color: '#2B5A41', roughness: 0.8 }),
+    new THREE.MeshStandardMaterial({ color: '#163224', roughness: 0.9 }),
   ])
-  slab.position.y = -0.16
+  slab.position.y = -0.3
+  slab.castShadow = true
+  slab.receiveShadow = true
   scene.add(slab)
-
-  // glowing coastline / border
-  const edgePts = OUTLINE.map(([lon, lat]) => toXZ(lon, lat).setY(0.035))
-  edgePts.push(edgePts[0].clone())
-  const edge = new THREE.Line(new THREE.BufferGeometry().setFromPoints(edgePts), new THREE.LineBasicMaterial({ color: '#8FD19E', transparent: true, opacity: 0.55 }))
-  scene.add(edge)
+  outline(OUTLINE, 0.03, '#8FD19E', 0.6)
 
   // dot grid inside the state
   const poly = OUTLINE.map(([lon, lat]) => toXZ(lon, lat))
@@ -99,7 +137,7 @@ export function createNetwork(
   }
   const dots: number[] = []
   const step = mobile ? 0.2 : 0.15
-  for (let x = -4.2; x <= 4.2; x += step) for (let z = -3.4; z <= 3.4; z += step) if (inside(x, z)) dots.push(x, 0.02, z)
+  for (let x = -4.2; x <= 4.2; x += step) for (let z = -3.4; z <= 3.4; z += step) if (inside(x, z)) dots.push(x, 0.045, z)
   const dotGeo = new THREE.BufferGeometry()
   dotGeo.setAttribute('position', new THREE.Float32BufferAttribute(dots, 3))
   scene.add(new THREE.Points(dotGeo, new THREE.PointsMaterial({ color: '#6FA383', size: 0.028, transparent: true, opacity: 0.55, depthWrite: false })))
@@ -146,6 +184,7 @@ export function createNetwork(
     }
     anchors.push({ key: p.key, pos: pos.clone().setY(isHub ? 0.12 : 0.08) })
   }
+  for (const r of regions) anchors.push({ key: r.key, pos: toXZ(r.lon, r.lat).setY(-0.2) })
 
   /* ---- arcs ---- */
   const arcMats: THREE.ShaderMaterial[] = []

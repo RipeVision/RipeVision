@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useReveal } from '../lib/hooks'
 import { webglAvailable } from '../three/engine'
-import type { Place } from '../three/network'
+import type { Place, Region } from '../three/network'
 
 // Connected today (solid) and being explored (dashed), around our Pune base.
 const PLACES: Place[] = [
@@ -13,6 +13,17 @@ const PLACES: Place[] = [
   { key: 'jalgaon', side: 'right', name: 'Jalgaon', note: 'Bananas', lat: 21.0, lon: 75.56, kind: 'next' },
   { key: 'narayangaon', side: 'right', name: 'Narayangaon', note: 'Tomatoes', lat: 19.12, lon: 73.97, kind: 'next' },
   { key: 'shahada', side: 'top', name: 'Shahada', note: 'Papayas', lat: 21.55, lon: 74.47, kind: 'next' },
+]
+
+// Neighbouring states and the sea, labelled quietly for context.
+const REGIONS: Region[] = [
+  { key: 'st-guj', name: 'Gujarat', lat: 22.3, lon: 72.6 },
+  { key: 'st-mp', name: 'Madhya Pradesh', lat: 22.7, lon: 77.2 },
+  { key: 'st-cg', name: 'Chhattisgarh', lat: 21.4, lon: 81.8 },
+  { key: 'st-tg', name: 'Telangana', lat: 17.9, lon: 79.0 },
+  { key: 'st-ka', name: 'Karnataka', lat: 15.2, lon: 75.9 },
+  { key: 'st-goa', name: 'Goa', lat: 15.35, lon: 74.05 },
+  { key: 'sea', name: 'Arabian Sea', lat: 17.6, lon: 71.4 },
 ]
 
 export function Network() {
@@ -32,11 +43,13 @@ export function Network() {
         const el = labelRefs.current[p.key]
         if (!el) continue
         el.style.transform = `translate3d(${p.x.toFixed(2)}cqw, ${p.y.toFixed(2)}cqh, 0)`
-        el.style.opacity = p.vis ? '1' : '0'
+        const isRegion = p.key.startsWith('st-') || p.key === 'sea'
+        const inFrame = p.x > 9 && p.x < 91 && p.y > 7 && p.y < 90
+        el.style.opacity = p.vis && (!isRegion || inFrame) ? '1' : '0'
       }
     }
     import('../three/network').then(({ createNetwork }) => {
-      if (!dead) sceneRef.current = createNetwork(c, PLACES, onLabels)
+      if (!dead) sceneRef.current = createNetwork(c, PLACES, REGIONS, onLabels)
     })
     return () => { dead = true; sceneRef.current?.dispose() }
   }, [gl])
@@ -74,6 +87,11 @@ export function Network() {
         <div className="net-stage" ref={stageRef} data-reveal>
           {gl ? <canvas ref={canvasRef} aria-hidden="true" /> : <div className="net-fallback" />}
           <div className="net-labels" aria-hidden="true">
+            {REGIONS.map((r) => (
+              <div key={r.key} className={'net-label is-region' + (r.key === 'sea' ? ' is-sea' : '')} ref={(el) => { labelRefs.current[r.key] = el }}>
+                <div className="net-tag side-center"><span>{r.name}</span></div>
+              </div>
+            ))}
             {PLACES.map((p) => (
               <div key={p.key} className={'net-label is-' + p.kind} ref={(el) => { labelRefs.current[p.key] = el }}>
                 <div className={'net-tag side-' + (p.side || 'top')}>
@@ -87,7 +105,7 @@ export function Network() {
             <span><i className="solid" /> Connected</span>
             <span><i className="dashed" /> Exploring</span>
           </div>
-          <span className="net-note">Schematic, not to scale</span>
+          <span className="net-note">Map data: Natural Earth</span>
         </div>
 
         <div className="net-lists" data-reveal>
