@@ -721,3 +721,23 @@ main > .section:nth-of-type(even) { background: var(--bg); }
 .net-label.is-region span { font-size: clamp(9px, 0.85vw, 11.5px); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(243, 241, 232, 0.32); text-shadow: none; }
 .net-label.is-sea span { font-style: italic; font-weight: 500; letter-spacing: 0.2em; color: rgba(159, 194, 200, 0.45); }
 @media (max-width: 760px) { .net-label.is-region span { font-size: 8.5px; letter-spacing: 0.1em; } }
+
+/* ============================================================
+   VOICES — two-column scrolling quote wall
+   ============================================================ */
+.voices-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+@media (max-width: 900px) { .voices-grid { grid-template-columns: 1fr; } }
+.voices-wall { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; height: min(640px, 78vh); overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 120px, #000 calc(100% - 120px), transparent 100%);
+          mask-image: linear-gradient(180deg, transparent 0, #000 120px, #000 calc(100% - 120px), transparent 100%); }
+@media (max-width: 560px) { .voices-wall { grid-template-columns: 1fr; height: 560px; } .voices-wall .voices-col:nth-child(2) { display: none; } }
+.voices-col { position: relative; overflow: hidden; }
+.voices-track { display: flex; flex-direction: column; gap: 16px; padding-bottom: 16px; will-change: transform; }
+.voice { margin: 0; padding: 22px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(18, 26, 21, 0.04), 0 14px 30px -18px rgba(18, 26, 21, 0.25); transition: border-color 0.25s, transform 0.4s var(--ease); }
+.voices-col:hover .voice:hover { border-color: var(--green); transform: translateY(-2px); }
+.voice-tag { display: inline-block; font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em; padding: 4px 10px; border-radius: 999px; background: var(--green-soft); color: var(--green); }
+.voice blockquote { margin: 14px 0 18px; font-size: 16px; line-height: 1.55; color: var(--ink); letter-spacing: -0.005em; }
+.voice figcaption { display: flex; align-items: center; gap: 12px; }
+.voice figcaption .avatar { width: 38px; height: 38px; font-size: 13px; }
+.voice figcaption b { display: block; font-size: 14.5px; font-weight: 650; color: var(--ink); }
+.voice figcaption small { display: block; font-size: 12.5px; color: var(--muted); }

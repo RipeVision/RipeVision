@@ -1,0 +1,107 @@
+import { useEffect, useRef } from 'react'
+import { useReveal } from '../lib/hooks'
+
+export interface Voice {
+  quote: string
+  name: string
+  role: string
+  tag: string
+  /** true when the quote was translated from the original language */
+  translated?: boolean
+}
+
+/** One endlessly scrolling column. Hovering eases only this column to a stop. */
+function Column({ items, speed, reverse = false }: { items: Voice[]; speed: number; reverse?: boolean }) {
+  const colRef = useRef<HTMLDivElement>(null)
+  const trackRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const col = colRef.current
+    const track = trackRef.current
+    if (!col || !track) return
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+    let raf = 0
+    let y = 0
+    let v = 0
+    let target = reduce ? 0 : speed
+    let last = 0
+    let visible = false
+    const loop = (now: number) => {
+      raf = requestAnimationFrame(loop)
+      const dt = Math.min(0.05, (now - (last || now)) / 1000)
+      last = now
+      v += (target - v) * (1 - Math.exp(-dt * 5)) // smooth ease in and out
+      const half = track.scrollHeight / 2
+      y += v * dt
+      if (half > 0) y %= half
+      track.style.transform = `translate3d(0, ${reverse ? y - half : -y}px, 0)`
+    }
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting
+      if (visible && !raf) { last = 0; raf = requestAnimationFrame(loop) }
+      if (!visible && raf) { cancelAnimationFrame(raf); raf = 0 }
+    })
+    io.observe(col)
+    const enter = () => { target = 0 }
+    const leave = () => { target = reduce ? 0 : speed }
+    col.addEventListener('pointerenter', enter)
+    col.addEventListener('pointerleave', leave)
+    col.addEventListener('focusin', enter)
+    col.addEventListener('focusout', leave)
+    void visible
+    return () => {
+      cancelAnimationFrame(raf)
+      io.disconnect()
+      col.removeEventListener('pointerenter', enter)
+      col.removeEventListener('pointerleave', leave)
+      col.removeEventListener('focusin', enter)
+      col.removeEventListener('focusout', leave)
+    }
+  }, [speed, reverse])
+  const cards = (dup: boolean) =>
+    items.map((it, i) => (
+      <figure className="voice" key={(dup ? 'b' : 'a') + i} aria-hidden={dup || undefined}>
+        <span className="voice-tag">{it.tag}</span>
+        <blockquote>&ldquo;{it.quote}&rdquo;</blockquote>
+        <figcaption>
+          <span className="avatar" aria-hidden="true">{it.name.split(' ').map((w) => w[0]).join('').slice(0, 2)}</span>
+          <span>
+            <b>{it.name}</b>
+            <small>{it.role}{it.translated ? ' · translated' : ''}</small>
+          </span>
+        </figcaption>
+      </figure>
+    ))
+  return (
+    <div className="voices-col" ref={colRef}>
+      <div className="voices-track" ref={trackRef}>
+        {cards(false)}
+        {cards(true)}
+      </div>
+    </div>
+  )
+}
+
+export function Voices({ voices }: { voices: Voice[] }) {
+  const ref = useReveal<HTMLDivElement>()
+  const left = voices.filter((_, i) => i % 2 === 0)
+  const right = voices.filter((_, i) => i % 2 === 1)
+  return (
+    <section className="section voices-sec" id="advisors">
+      <div className="wrap voices-grid" ref={ref}>
+        <div className="voices-copy">
+          <span className="eyebrow" data-reveal>What the industry told us</span>
+          <h2 className="display" data-reveal>Heard on the <em>ground.</em></h2>
+          <p className="lede" data-reveal>
+            Before building RipeVision we spoke with people who ripen, store, inspect and export fruit,
+            and with researchers who pushed the idea. Here is what they said.
+          </p>
+          <p className="note" data-reveal>Hover a column to pause it. Quotes shared with each person&rsquo;s permission.</p>
+        </div>
+        <div className="voices-wall" data-reveal>
+          <Column items={left} speed={22} />
+          <Column items={right} speed={16} reverse />
+        </div>
+      </div>
+    </section>
+  )
+}
