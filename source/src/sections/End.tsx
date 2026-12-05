@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useId, useState, type FormEvent } from 'react'
 import { ArrowRight, Mail } from 'lucide-react'
 import { useReveal } from '../lib/hooks'
 
@@ -170,18 +170,19 @@ export function Footer() {
   )
 }
 
+/** RipeVision mark (simplified for small sizes): yellow and green fruit halves, stem, leaf, C=C bond. */
 export function Logo() {
+  const id = useId().replace(/:/g, '')
   return (
-    <svg className="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-      <defs>
-        <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#2E7D4F" />
-          <stop offset="1" stopColor="#E2B93B" />
-        </linearGradient>
-      </defs>
-      <rect x="1.5" y="1.5" width="29" height="29" rx="9" fill="none" stroke="url(#lg)" strokeWidth="1.5" />
-      <path d="M8 19c3.5 5 12 5 16-3-2.6 2.2-8.4 3.4-12.6-1.6" fill="none" stroke="#E2B93B" strokeWidth="2.2" strokeLinecap="round" />
-      <circle cx="21" cy="10.5" r="2.2" fill="#2E7D4F" />
+    <svg className="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+      <defs><clipPath id={'rvc' + id}><circle cx="24" cy="38" r="17" /></clipPath></defs>
+      <rect width="64" height="64" rx="14" fill="#080A09" />
+      <circle cx="24" cy="38" r="17" fill="#FAE508" />
+      <circle cx="40" cy="38" r="17" fill="#49C533" />
+      <circle cx="40" cy="38" r="17" fill="#8FCB2C" clipPath={`url(#rvc${id})`} />
+      <rect x="30.3" y="9" width="3.4" height="12" rx="1.7" fill="#F4D40C" />
+      <path d="M34 18c1.2-6 7-8.8 13-7.6-1.4 5.7-6.6 9-13 7.6z" fill="#49C533" />
+      <path d="M27 36.5h10M27 39.5h10" stroke="#0B140E" strokeWidth="2.2" strokeLinecap="round" />
     </svg>
   )
 }
