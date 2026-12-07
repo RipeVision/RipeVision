@@ -1,9 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs><clipPath id="y"><circle cx="24" cy="38" r="17"/></clipPath></defs>
-  <rect width="64" height="64" rx="14" fill="#080A09"/>
-  <circle cx="24" cy="38" r="17" fill="#FAE508"/>
-  <circle cx="40" cy="38" r="17" fill="#49C533"/>
-  <circle cx="40" cy="38" r="17" fill="#8FCB2C" clip-path="url(#y)"/>
-  <rect x="30.3" y="9" width="3.4" height="12" rx="1.7" fill="#F4D40C"/>
-  <path d="M34 18c1.2-6 7-8.8 13-7.6-1.4 5.7-6.6 9-13 7.6z" fill="#49C533"/>
+  <defs>
+    <clipPath id="rvY"><circle cx="26" cy="40.5" r="17.5"/></clipPath>
+    <clipPath id="rvG"><circle cx="38" cy="40.5" r="17.5"/></clipPath>
+    <clipPath id="rvTop"><rect x="0" y="0" width="64" height="34.5"/></clipPath>
+    <pattern id="rvDots" width="2.4" height="2.4" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r=".33" fill="#0B140E" opacity=".5"/></pattern>
+  </defs>
+  <rect width="64" height="64" rx="13" fill="#080A09"/>
+  <path d="M6.5 13V6.5H13M51 6.5h6.5V13M57.5 51v6.5H51M13 57.5H6.5V51" fill="none" stroke="#B9E53C" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M30.6 22c-1.8-5-7.4-7.2-13-6 1.6 5.3 6.9 8 13 6z" fill="#43B92E"/>
+  <path d="M33.4 22c1.8-5 7.4-7.2 13-6-1.6 5.3-6.9 8-13 6z" fill="#8CCB3A"/>
+  <circle cx="26" cy="40.5" r="17.5" fill="#FAE508"/>
+  <circle cx="38" cy="40.5" r="17.5" fill="#49C533"/>
+  <circle cx="38" cy="40.5" r="17.5" fill="#8FC52C" clip-path="url(#rvY)"/>
+  <g clip-path="url(#rvTop)"><circle cx="26" cy="40.5" r="17.5" fill="url(#rvDots)"/><circle cx="38" cy="40.5" r="17.5" fill="url(#rvDots)"/></g>
+  <path d="M3.5 34.5h57" stroke="#B9E53C" stroke-width=".7"/>
+  <circle cx="3.6" cy="34.5" r=".9" fill="#B9E53C"/><circle cx="60.4" cy="34.5" r=".9" fill="#B9E53C"/>
+  <path d="M8.5 34.5h47" stroke="#0B140E" stroke-width=".7" opacity=".7"/>
+  <circle cx="26" cy="40.5" r="17.5" fill="none" stroke="#0B140E" stroke-width="1.2" clip-path="url(#rvG)"/>
+  <rect x="30.6" y="8.5" width="2.8" height="16" rx="1.4" fill="#F4D40C"/>
+  <g fill="none" stroke="#0B140E" stroke-width=".95">
+    <ellipse cx="32" cy="36.9" rx="5.6" ry="1.3" stroke-dasharray="1.1 .9"/>
+    <ellipse cx="32" cy="44.5" rx="5.6" ry="1.3" stroke-dasharray="1.1 .9"/>
+    <path d="M27.7 40.1h8.6M27.7 41.5h8.6M24.6 39.2l-3.6-6.4M24.6 42l-3.6 6.2M39.4 39.2l3.6-6.4M39.4 42l3.6 6.2"/>
+    <circle cx="25.6" cy="40.8" r="2.1" fill="#8FC52C"/><circle cx="38.4" cy="40.8" r="2.1" fill="#8FC52C"/>
+    <circle cx="20.4" cy="31.6" r="1.35" fill="#FAE508"/><circle cx="43.6" cy="31.6" r="1.35" fill="#49C533"/>
+    <circle cx="20.4" cy="49.4" r="1.35" fill="#FAE508"/><circle cx="43.6" cy="49.4" r="1.35" fill="#49C533"/>
+  </g>
 </svg>

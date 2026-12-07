@@ -1,4 +1,4 @@
-import { useId, useState, type FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
 import { ArrowRight, Mail } from 'lucide-react'
 import { useReveal } from '../lib/hooks'
 
@@ -171,18 +171,7 @@ export function Footer() {
   )
 }
 
-/** RipeVision mark (simplified for small sizes): yellow and green fruit halves, stem and leaf. */
+/** The RipeVision logo (same artwork as img/logo.svg). */
 export function Logo() {
-  const id = useId().replace(/:/g, '')
-  return (
-    <svg className="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
-      <defs><clipPath id={'rvc' + id}><circle cx="24" cy="38" r="17" /></clipPath></defs>
-      <rect width="64" height="64" rx="14" fill="#080A09" />
-      <circle cx="24" cy="38" r="17" fill="#FAE508" />
-      <circle cx="40" cy="38" r="17" fill="#49C533" />
-      <circle cx="40" cy="38" r="17" fill="#8FCB2C" clipPath={`url(#rvc${id})`} />
-      <rect x="30.3" y="9" width="3.4" height="12" rx="1.7" fill="#F4D40C" />
-      <path d="M34 18c1.2-6 7-8.8 13-7.6-1.4 5.7-6.6 9-13 7.6z" fill="#49C533" />
-    </svg>
-  )
+  return <img className="brand-mark" src="./img/logo.svg" alt="" width={64} height={64} />
 }
