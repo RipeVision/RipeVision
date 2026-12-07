@@ -30,8 +30,8 @@ export function HowItWorks() {
         <span className="eyebrow" data-reveal>How it works</span>
         <h2 className="display" data-reveal>One scan per crate. <em>A clear answer.</em></h2>
         <p className="lede" data-reveal>
-          RipeVision is a handheld inspection unit and a piece of software that runs on your own computer.
-          No cloud, no internet connection needed on the dock.
+          RipeVision is a handheld scanner and a receiver that plugs into your laptop. The receiver opens its
+          own Wi-Fi network, so it works on the dock with no internet connection and no cloud.
         </p>
 
         <div className="how-grid">
@@ -72,8 +72,8 @@ export function HowItWorks() {
             <h3>A two-part inspection kit</h3>
             <ul>
               <li><b>Handheld scanner:</b> carry it to any crate and press the button to take a photo. It has an ESP32 camera and an ethylene gas sensor.</li>
-              <li><b>Receiver:</b> a small ESP32 that plugs into your laptop. The two talk wirelessly over ESP-NOW, so no Wi-Fi network is needed.</li>
-              <li>Each reading appears live on your laptop the moment the photo is taken.</li>
+              <li><b>RX receiver:</b> a small ESP32 that connects to your laptop and talks to the scanner wirelessly over ESP-NOW. It opens its own Wi-Fi network, “RipeVision-CAM”, for your laptop to join.</li>
+              <li>Each unit has its own power cable. One power source or two, either works.</li>
             </ul>
           </div>
           <div className="offer-card">
@@ -81,9 +81,9 @@ export function HowItWorks() {
               <img src="./img/dashboard.webp" alt="The RipeVision dashboard: operational overview" loading="lazy" style={{ objectPosition: '0 0' }} />
             </div>
             <span className="label">Software</span>
-            <h3>The local dashboard</h3>
+            <h3>The RipeVision panel</h3>
             <ul>
-              <li>Runs locally on your laptop and shows live readings from the receiver</li>
+              <li>Opens on your laptop once it joins the RipeVision-CAM network</li>
               <li>Our ripeness detection models for banana, papaya and tomato</li>
               <li>Crate history, flagged crates and ripeness trends</li>
               <li>Works offline, so your data stays on your premises</li>
@@ -139,7 +139,7 @@ export function Customers() {
 
 const PILOT = [
   { icon: HardDrive, h: 'A RipeVision kit', p: 'The handheld scanner and the laptop receiver, ready for one inspection point.' },
-  { icon: Cpu, h: 'The local software', p: 'Installed on your computer, with the model for your fruit.' },
+  { icon: Cpu, h: 'The RipeVision panel', p: 'The dashboard and detection for your fruit, ready when your laptop joins RipeVision-CAM.' },
   { icon: Wrench, h: 'Setup with your team', p: 'We set it up on your line and train the people who will use it.' },
   { icon: ShieldCheck, h: 'A results report', p: 'What was scanned, what was flagged and how it compared with your own checks.' },
 ]

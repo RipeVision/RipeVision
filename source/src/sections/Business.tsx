@@ -4,9 +4,9 @@ import { useReveal } from '../lib/hooks'
 
 const MOVES = [
   { n: '01', h: 'Get in touch', p: 'Fill in the pilot form or email us. Tell us which fruit you handle and where you inspect, and we will plan the setup with you.', k: 'Contact' },
-  { n: '02', h: 'Software and hardware, sent to you', p: 'We send you a link to download the RipeVision software, and ship the two-part hardware kit to your address.', k: 'Delivery' },
-  { n: '03', h: 'Power up and plug in', p: 'Turn on both ESP32 units: the handheld camera scanner and the receiver. Connect the receiver to your laptop with the white cable.', k: 'Setup' },
-  { n: '04', h: 'Connect and start scanning', p: 'Open the RipeVision software, click “Connections for ESP 32” and check that the scanner shows as connected. Then point, press and read.', k: 'Go live' },
+  { n: '02', h: 'We ship you the kit', p: 'Two units arrive at your address: the handheld ESP32 camera scanner and the RX receiver.', k: 'Delivery' },
+  { n: '03', h: 'Power up both units', p: 'Each unit has its own cable. Plug the scanner into a power supply and connect the RX to your laptop. One power source or two, either works.', k: 'Setup' },
+  { n: '04', h: 'Join RipeVision-CAM and scan', p: 'Once the RX is connected, a Wi-Fi network called “RipeVision-CAM” appears. Connect your laptop to it and the RipeVision panel opens, with the dashboard and live detection. Then point, press and read.', k: 'Go live' },
 ]
 
 /** Cards pin and stack in 3D: each one tilts back and dims as the next slides over it. */
@@ -39,7 +39,7 @@ export function Solution() {
       <div className="wrap" ref={ref}>
         <span className="eyebrow" data-reveal>Getting started</span>
         <h2 className="display" data-reveal>From first email to <em>first scan.</em></h2>
-        <p className="lede" data-reveal>Four steps, and most of them are ours. No IT team or internet setup needed.</p>
+        <p className="lede" data-reveal>Four steps, and most of them are ours. No IT team or internet connection needed.</p>
       </div>
       <div className="moves" ref={stack}>
         {MOVES.map((m, i) => (
