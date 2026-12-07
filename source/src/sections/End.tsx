@@ -171,7 +171,7 @@ export function Footer() {
   )
 }
 
-/** RipeVision mark (simplified for small sizes): yellow and green fruit halves, stem, leaf, C=C bond. */
+/** RipeVision mark (simplified for small sizes): yellow and green fruit halves, stem and leaf. */
 export function Logo() {
   const id = useId().replace(/:/g, '')
   return (
@@ -183,7 +183,6 @@ export function Logo() {
       <circle cx="40" cy="38" r="17" fill="#8FCB2C" clipPath={`url(#rvc${id})`} />
       <rect x="30.3" y="9" width="3.4" height="12" rx="1.7" fill="#F4D40C" />
       <path d="M34 18c1.2-6 7-8.8 13-7.6-1.4 5.7-6.6 9-13 7.6z" fill="#49C533" />
-      <path d="M27 36.5h10M27 39.5h10" stroke="#0B140E" strokeWidth="2.2" strokeLinecap="round" />
     </svg>
   )
 }
